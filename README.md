@@ -95,8 +95,11 @@ Backend URL:
 
 ## Project Structure
 
-```text
 employee-management/
+│
+├── .mvn/
+│   └── wrapper/
+│       └── maven-wrapper.properties
 │
 ├── src/
 │   ├── main/
@@ -104,12 +107,11 @@ employee-management/
 │   │   └── resources/
 │   └── test/
 │
-├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
+├── pom.xml
 ├── README.md
 └── .gitignore
-```
 
 ## Project Purpose
 
