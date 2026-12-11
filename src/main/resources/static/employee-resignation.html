@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Leaving Letter</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+        }
+        .container {
+            max-width: 520px;
+            margin: 35px auto;
+            padding: 28px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px #00000012;
+        }
+        h2 { text-align: center; color: #183153; }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccd3dd;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #183153;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #message { margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Leaving Letter Submission</h2>
+
+    <form id="resignationForm">
+        <label for="employeeId">Employee ID</label>
+        <input id="employeeId" name="employeeId"
+               placeholder="EMP0001" required>
+
+        <label for="employeeName">Employee Name</label>
+        <input id="employeeName" name="employeeName" required>
+
+        <label for="leavingDate">Proposed Leaving Date</label>
+        <input id="leavingDate" name="leavingDate" type="date">
+
+        <label for="leavingReason">Reason for Leaving</label>
+        <textarea id="leavingReason" name="leavingReason"
+                  rows="3" placeholder="Enter reason"></textarea>
+
+        <label for="letter">Leaving Letter (PDF or Image, max 5 MB)</label>
+        <input id="letter" name="letter" type="file"
+               accept=".pdf,.jpg,.jpeg,.png,.webp"
+               required>
+
+        <button type="submit">Submit Leaving Letter</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+document.getElementById("resignationForm").addEventListener("submit",
+    async function(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const message = document.getElementById("message");
+        const file = document.getElementById("letter").files[0];
+
+        if (!file) {
+            message.textContent = "Please select a letter.";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            message.textContent = "File size must be 5 MB or less.";
+            return;
+        }
+
+        const data = new FormData(form);
+        message.textContent = "Submitting...";
+
+        try {
+            const response = await fetch("/resignations/submit", {
+                method: "POST",
+                body: data
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert(result.message);
+                form.reset();
+                message.textContent = "";
+            } else {
+                message.textContent = result.message || "Submission failed.";
+            }
+        } catch (error) {
+            message.textContent =
+                "Unable to connect to the server. Please try again.";
+        }
+    }
+);
+</script>
+</body>
+</html>

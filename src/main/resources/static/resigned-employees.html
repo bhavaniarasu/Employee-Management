@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resigned Employees</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #243247;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h2 { color: #183153; }
+        button, .letter {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            display: inline-block;
+            margin: 3px;
+        }
+        .refresh, .letter { background: #183153; }
+        .approve { background: #16834a; }
+        .reject { background: #c83232; }
+        .table-wrap {
+            margin-top: 20px;
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px #0000000c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e9ef;
+            text-align: left;
+        }
+        th { background: #e8edf5; }
+        .status { font-weight: bold; }
+        .pending { color: #ad7100; }
+        .approved { color: #16834a; }
+        .rejected { color: #c83232; }
+        #message { margin-top: 15px; }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        .logout-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .logout-box {
+            background: white;
+            width: 320px;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-box h3 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        .logout-box p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .logout-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .yes-btn,
+        .no-btn {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+        }
+
+        .yes-btn {
+            background: #e53935;
+        }
+
+        .no-btn {
+            background: #777;
+        }
+
+        .yes-btn:hover {
+            background: #c62828;
+        }
+
+        .no-btn:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>Resigned Employees</h2>
+    <div>
+        <button class="refresh" onclick="loadRequests()">Refresh</button>
+        <button class="logout-btn" onclick="confirmLogout()">Logout</button>
+    </div>
+</div>
+
+<p id="message"></p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Submitted Date</th>
+            <th>Leaving Date</th>
+            <th>Leaving Letter</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody id="requestRows">
+        <tr><td colspan="7">Loading requests...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div id="logoutPopup" class="logout-popup">
+    <div class="logout-box">
+        <h3>Logout</h3>
+        <p>Are you sure you want to logout?</p>
+        <div class="logout-actions">
+            <button class="yes-btn" onclick="logoutYes()">Yes</button>
+            <button class="no-btn" onclick="logoutNo()">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+async function loadRequests() {
+    const rows = document.getElementById("requestRows");
+    const message = document.getElementById("message");
+
+    rows.innerHTML = "<tr><td colspan='7'>Loading...</td></tr>";
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/resignations");
+
+        if (!response.ok) {
+            throw new Error("Could not load requests");
+        }
+
+        const requests = await response.json();
+        rows.innerHTML = "";
+
+        if (!requests.length) {
+            rows.innerHTML =
+                "<tr><td colspan='7'>No resignation requests found.</td></tr>";
+            return;
+        }
+
+        requests.forEach(request => {
+            const tr = document.createElement("tr");
+
+            const values = [
+                request.employeeId || "",
+                request.employeeName || "",
+                request.submittedAt
+                    ? new Date(request.submittedAt).toLocaleString()
+                    : "",
+                request.leavingDate || "-"
+            ];
+
+            values.forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+
+            const letterCell = document.createElement("td");
+            const letterLink = document.createElement("a");
+            letterLink.className = "letter";
+            letterLink.href = "/resignations/letter/" +
+                encodeURIComponent(request.id);
+            letterLink.target = "_blank";
+            letterLink.rel = "noopener";
+            letterLink.textContent = "View Letter";
+            letterCell.appendChild(letterLink);
+            tr.appendChild(letterCell);
+
+            const statusCell = document.createElement("td");
+            const status = request.status || "PENDING";
+            statusCell.textContent = status;
+            statusCell.className = "status " + status.toLowerCase();
+            tr.appendChild(statusCell);
+
+            const actionCell = document.createElement("td");
+
+            if (status === "PENDING") {
+                const approve = document.createElement("button");
+                approve.className = "approve";
+                approve.textContent = "Approve";
+                approve.onclick = () =>
+                    processRequest(request.id, "approve");
+
+                const reject = document.createElement("button");
+                reject.className = "reject";
+                reject.textContent = "Reject";
+                reject.onclick = () =>
+                    processRequest(request.id, "reject");
+
+                actionCell.append(approve, reject);
+            } else {
+                actionCell.textContent = "Processed";
+            }
+
+            tr.appendChild(actionCell);
+            rows.appendChild(tr);
+        });
+    } catch (error) {
+        rows.innerHTML =
+            "<tr><td colspan='7'>Unable to load requests.</td></tr>";
+        message.textContent = error.message;
+    }
+}
+
+async function processRequest(id, action) {
+    const confirmText = action === "approve"
+        ? "Approve this resignation? The employee will be marked as resigned."
+        : "Reject this resignation request?";
+
+    if (!confirm(confirmText)) return;
+
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch(
+            "/resignations/" + action + "/" + encodeURIComponent(id),
+            { method: "PUT" }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Action failed.");
+        }
+
+        alert(result.message);
+        await loadRequests();
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+
+function confirmLogout() {
+    document.getElementById("logoutPopup").style.display = "flex";
+}
+
+function logoutYes() {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = "login.html";
+}
+
+function logoutNo() {
+    document.getElementById("logoutPopup").style.display = "none";
+}
+
+document.getElementById("logoutPopup").addEventListener("click", function(event) {
+    if (event.target === this) {
+        logoutNo();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        logoutNo();
+    }
+});
+
+loadRequests();
+</script>
+</body>
+</html>

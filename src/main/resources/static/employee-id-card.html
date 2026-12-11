@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee ID Card - SB Enterprises Private LTD</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .download-btn {
+            background: white;
+            color: #1e3c72;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #e9eef8;
+        }
+        .container {
+            width: 100%;
+            padding: 35px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 30px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+        .id-card {
+            width: 360px;
+            min-height: 500px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid #d7deea;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 18px 10px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .card-header p {
+            margin: 5px 0 0;
+            font-size: 12px;
+        }
+        .front-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .photo-box {
+            width: 110px;
+            height: 130px;
+            margin: 0 auto 20px;
+            border: 3px solid #2a5298;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #eef2f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .employee-name {
+            color: #1e3c72;
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .employee-id {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .details {
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .detail-value {
+            color: #222;
+            text-align: right;
+            word-break: break-word;
+        }
+        .status {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .approved {
+            background: #dff6e6;
+            color: #18843b;
+            border: 1px solid #8bd6a2;
+        }
+
+        .rejected {
+            background: #fde2e2;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffe08a;
+        }
+        .back-content {
+            padding: 25px;
+            min-height: 405px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .back-title {
+            color: #1e3c72;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .address-box {
+            background: #f6f8fc;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 85px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .phone-box {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .signature-area {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 25px;
+            padding-top: 35px;
+        }
+
+        .signature-box {
+            width: 130px;
+            text-align: center;
+        }
+
+        .signature-image {
+            width: 120px;
+            height: 45px;
+            object-fit: contain;
+            margin-bottom: 5px;
+        }
+
+        .signature-line {
+            border-top: 1px solid #333;
+            margin-bottom: 6px;
+        }
+
+        .signature-label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 10px;
+            color: #777;
+            margin-top: 20px;
+        }
+        .loading {
+            text-align: center;
+            color: #666;
+            margin: 30px;
+        }
+        .back-btn {
+            display: block;
+            margin: 30px auto 0;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #162d55;
+        }
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 15px;
+            }
+
+            .header h2 {
+                font-size: 17px;
+            }
+
+            .download-btn {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .cards-container {
+                gap: 25px;
+            }
+
+            .id-card {
+                width: 340px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="header">
+
+        <h2>SB Enterprises Private LTD</h2>
+
+        <button class="download-btn" onclick="downloadPDF()">
+            ⬇ Download PDF
+        </button>
+
+    </div>
+
+
+    <div class="container">
+
+        <h2 class="page-title">
+            Employee Identity Card
+        </h2>
+
+        <div id="loading" class="loading">
+            Loading employee details...
+        </div>
+        <div id="idCards" class="cards-container" style="display:none;">
+            <div class="id-card" id="frontCard">
+
+                <div class="card-header">
+
+                    <h2>
+                        SB ENTERPRISES
+                    </h2>
+
+                    <p>
+                        PRIVATE LTD
+                    </p>
+
+                </div>
+
+
+                <div class="front-content">
+
+                    <div class="photo-box">
+
+                        <img
+                            id="employeePhoto"
+                            src=""
+                            alt="Employee Photo"
+                        >
+
+                    </div>
+
+
+                    <div
+                        class="employee-name"
+                        id="employeeName">
+                        -
+                    </div>
+
+
+                    <div
+                        class="employee-id"
+                        id="employeeId">
+                        Employee ID: -
+                    </div>
+
+
+                    <div class="details">
+
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Email
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                id="employeeEmail">
+                                -
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Department
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                id="employeeDepartment">
+                                -
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Employment Type
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                id="employmentType">
+                                -
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div
+                        id="statusBadge"
+                        class="status">
+                        -
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="id-card" id="backCard">
+
+                <div class="card-header">
+
+                    <h2>
+                        SB ENTERPRISES
+                    </h2>
+
+                    <p>
+                        PRIVATE LTD
+                    </p>
+
+                </div>
+
+
+                <div class="back-content">
+
+                    <div class="back-title">
+                        Employee Information
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+                            Employee ID
+                        </span>
+
+                        <span
+                            class="detail-value"
+                            id="backEmployeeId">
+                            -
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="detail-label"
+                        style="margin-top:18px;">
+                        Address
+                    </div>
+
+
+                    <div
+                        class="address-box"
+                        id="employeeAddress">
+                        -
+                    </div>
+
+
+                    <div class="phone-box">
+
+                        <strong>
+                            Phone:
+                        </strong>
+
+                        <span id="employeePhone">
+                            -
+                        </span>
+
+                    </div>
+                    <div class="signature-area">
+                        <div class="signature-box">
+
+                            <img
+                                class="signature-image"
+                                id="managerSignature"
+                                src="manager-signature.png"
+                                alt="Manager Signature"
+                            >
+
+                            <div class="signature-line"></div>
+
+                            <div class="signature-label">
+                                Manager Signature
+                            </div>
+
+                        </div>
+                        <div class="signature-box">
+
+                            <img
+                                class="signature-image"
+                                id="employeeSignature"
+                                src=""
+                                alt="Employee Signature"
+                            >
+
+                            <div class="signature-line"></div>
+
+                            <div class="signature-label">
+                                Employee Signature
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="footer-text">
+                        This identity card is the property of
+                        SB Enterprises Private LTD.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="back-btn"
+            onclick="goBack()">
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+
+
+<script>
+
+    const API = "http://localhost:8080";
+
+    let employeeId = "";
+    function getEmployeeId() {
+
+        employeeId =
+            localStorage.getItem("employeeId")
+            || sessionStorage.getItem("employeeId")
+            || "";
+
+        return employeeId;
+    }
+    function loadEmployee() {
+
+        employeeId = getEmployeeId();
+
+        if (!employeeId) {
+
+            document.getElementById("loading").innerHTML =
+                "Employee ID not found. Please login again.";
+
+            return;
+        }
+
+
+        fetch(
+            API
+            + "/employees/employee-id/"
+            + encodeURIComponent(employeeId)
+        )
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error(
+                    "Employee details not found"
+                );
+            }
+
+            return response.json();
+
+        })
+
+        .then(employee => {
+
+            displayEmployee(employee);
+
+        })
+
+        .catch(error => {
+
+            console.error(error);
+
+            document.getElementById("loading").innerHTML =
+                "Unable to load employee details.";
+
+        });
+
+    }
+    function displayEmployee(employee) {
+
+        document.getElementById("loading").style.display =
+            "none";
+
+        document.getElementById("idCards").style.display =
+            "flex";
+
+
+        const fullName =
+            (employee.firstName || "")
+            + " "
+            + (employee.lastName || "");
+
+
+        document.getElementById("employeeName").textContent =
+            fullName.trim() || "-";
+
+
+        document.getElementById("employeeId").textContent =
+            "Employee ID: "
+            + (employee.employeeId || "-");
+
+
+        document.getElementById("backEmployeeId").textContent =
+            employee.employeeId || "-";
+
+
+        document.getElementById("employeeEmail").textContent =
+            employee.email || "-";
+
+
+        document.getElementById("employeeDepartment").textContent =
+            employee.department || "Not Fixed";
+        document.getElementById("employmentType").textContent =
+            employee.employmentCategory
+            || "Not Set";
+
+
+        document.getElementById("employeeAddress").textContent =
+            employee.address || "Not Available";
+
+
+        document.getElementById("employeePhone").textContent =
+            employee.mobile || "Not Available";
+        const statusBadge =
+            document.getElementById("statusBadge");
+
+        const status =
+            employee.status || "PENDING";
+
+
+        statusBadge.textContent =
+            status;
+
+
+        statusBadge.className =
+            "status";
+
+
+        if (status.toUpperCase() === "APPROVED") {
+
+            statusBadge.classList.add("approved");
+
+        } else if (
+            status.toUpperCase() === "REJECTED"
+        ) {
+
+            statusBadge.classList.add("rejected");
+
+        } else {
+
+            statusBadge.classList.add("pending");
+
+        }
+        const photo =
+            document.getElementById("employeePhoto");
+
+        photo.src =
+            API
+            + "/employee-documents/photo/"
+            + encodeURIComponent(employee.employeeId);
+
+
+        photo.onerror = function () {
+
+            this.src =
+                "https://via.placeholder.com/110x130?text=Photo";
+
+        };
+        const signature =
+            document.getElementById("employeeSignature");
+
+        signature.src =
+            API
+            + "/employee-documents/signature/"
+            + encodeURIComponent(employee.employeeId);
+
+
+        signature.onerror = function () {
+
+            this.style.display = "none";
+
+        };
+
+    }
+    async function downloadPDF() {
+
+        const button =
+            document.querySelector(".download-btn");
+
+        const frontCard =
+            document.getElementById("frontCard");
+
+        const backCard =
+            document.getElementById("backCard");
+
+
+        button.disabled = true;
+
+        button.textContent =
+            "Preparing PDF...";
+        try {
+
+            const {
+                jsPDF
+            } = window.jspdf;
+            const pdf =
+                new jsPDF({
+                    orientation: "portrait",
+                    unit: "mm",
+                    format: "a4"
+                });
+            const frontCanvas =
+                await html2canvas(
+                    frontCard,
+                    {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: "#ffffff"
+                    }
+                );
+
+
+            const frontImage =
+                frontCanvas.toDataURL(
+                    "image/png"
+                );
+
+
+            const cardWidth = 85;
+            const cardHeight = 120;
+
+            const frontX =
+                (210 - cardWidth) / 2;
+
+            const frontY = 35;
+
+
+            pdf.text(
+                "Employee ID Card - Front Side",
+                105,
+                20,
+                {
+                    align: "center"
+                }
+            );
+
+
+            pdf.addImage(
+                frontImage,
+                "PNG",
+                frontX,
+                frontY,
+                cardWidth,
+                cardHeight
+            );
+            pdf.addPage();
+            const backCanvas =
+                await html2canvas(
+                    backCard,
+                    {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: "#ffffff"
+                    }
+                );
+
+
+            const backImage =
+                backCanvas.toDataURL(
+                    "image/png"
+                );
+
+
+            pdf.text(
+                "Employee ID Card - Back Side",
+                105,
+                20,
+                {
+                    align: "center"
+                }
+            );
+
+
+            pdf.addImage(
+                backImage,
+                "PNG",
+                frontX,
+                frontY,
+                cardWidth,
+                cardHeight
+            );
+            const fileName =
+                "Employee-ID-Card-"
+                + (employeeId || "Employee")
+                + ".pdf";
+
+
+            pdf.save(fileName);
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Unable to generate PDF. Please try again."
+            );
+
+        }
+
+
+        button.disabled = false;
+
+        button.textContent =
+            "⬇ Download PDF";
+
+    }
+    function goBack() {
+
+        window.location.href =
+            "employeelogin.html";
+
+    }
+    loadEmployee();
+
+</script>
+
+</body>
+
+</html>

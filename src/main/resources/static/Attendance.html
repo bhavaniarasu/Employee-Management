@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Attendance</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+}
+.top-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 25px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.company-name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #172554;
+    text-align: center;
+}
+
+.top-bar button {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    width: auto;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #dc2626;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.top-bar button:hover {
+    background: #b91c1c;
+}
+.logout-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.logout-box {
+    background: white;
+    width: 320px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.logout-box h3 {
+    margin-top: 0;
+    color: #222;
+}
+
+.logout-box p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.yes-btn,
+.no-btn {
+    border: none;
+    padding: 10px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.yes-btn {
+    background: #e53935;
+    color: white;
+}
+
+.no-btn {
+    background: #777;
+    color: white;
+}
+
+.yes-btn:hover {
+    background: #c62828;
+}
+
+.no-btn:hover {
+    background: #555;
+}
+.header {
+    background: linear-gradient(135deg, #396afc, #2948ff);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 35px;
+    font-family: Georgia, serif;
+}
+
+.header p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+.container {
+    width: 85%;
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+.section {
+    margin-bottom: 45px;
+}
+
+.section-title {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #396afc;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2948ff;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+.divider {
+    height: 2px;
+    background: #e5e7eb;
+    margin: 40px 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+th,td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #396afc;
+    color: white;
+}
+
+.delete-btn {
+    width: auto;
+    margin: 0;
+    padding: 8px 15px;
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+.back-btn {
+    background: #1e3c72;
+    margin-top: 35px;
+}
+
+.back-btn:hover {
+    background: #172b55;
+}
+@media (max-width: 600px) {
+
+    .top-bar {
+        padding: 15px 10px;
+    }
+
+    .company-name {
+        font-size: 22px;
+        padding-right: 70px;
+    }
+
+    .top-bar button {
+        right: 10px;
+        top: 12px;
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 92%;
+        padding: 25px 18px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px 4px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="top-bar">
+
+    <div class="company-name">
+        SB Enterprises Private LTD
+    </div>
+
+    <button
+        class="logout-btn"
+        onclick="confirmLogout()">
+
+        Logout
+
+    </button>
+
+</div>
+<div class="header">
+
+    <h1>Manage Attendance</h1>
+
+    <p>
+        Manager Attendance & Company Holiday Panel
+    </p>
+
+</div>
+<div class="container">
+    <div class="section">
+
+        <h2 class="section-title">
+            📅 Employee Attendance
+        </h2>
+
+
+        <label>
+            Employee ID
+        </label>
+
+        <input
+            type="text"
+            id="employeeId"
+            placeholder="Example: EMP0001">
+
+
+        <label>
+            Employee Name
+        </label>
+
+        <input
+            type="text"
+            id="employeeName"
+            placeholder="Example: Bhavani A">
+
+
+        <label>
+            Date
+        </label>
+
+        <input
+            type="date"
+            id="date">
+
+
+        <label>
+            Attendance Status
+        </label>
+
+        <select id="status">
+
+            <option value="">
+                Select Status
+            </option>
+
+            <option value="PRESENT">
+                Present
+            </option>
+
+            <option value="ABSENT">
+                Absent
+            </option>
+
+            <option value="LEAVE">
+                Leave
+            </option>
+
+        </select>
+
+
+        <button onclick="saveAttendance()">
+            Save Attendance
+        </button>
+
+
+        <div
+            class="message"
+            id="attendanceMessage">
+        </div>
+
+    </div>
+    <div class="divider"></div>
+    <div class="section">
+
+        <h2 class="section-title">
+            🗓️ Company Holidays
+        </h2>
+
+
+        <label>
+            Holiday Date
+        </label>
+
+        <input
+            type="date"
+            id="holidayDate">
+
+
+        <label>
+            Holiday Name
+        </label>
+
+        <input
+            type="text"
+            id="holidayName"
+            placeholder="Example: Diwali">
+
+
+        <button onclick="addHoliday()">
+            Add Holiday
+        </button>
+
+
+        <div
+            class="message"
+            id="holidayMessage">
+        </div>
+
+
+        <h3 style="margin-top: 35px;">
+            Holiday List
+        </h3>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Date
+                    </th>
+
+                    <th>
+                        Holiday
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="holidayTableBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+    <button
+        class="back-btn"
+        onclick="location.href='Managerlogin.html'">
+
+        ← Back to Dashboard
+
+    </button>
+
+</div>
+<div
+    id="logoutPopup"
+    class="logout-popup">
+
+    <div class="logout-box">
+
+        <h3>
+            Logout
+        </h3>
+
+        <p>
+            Are you sure you want to logout?
+        </p>
+
+        <div class="logout-actions">
+
+            <button
+                class="yes-btn"
+                onclick="logoutYes()">
+
+                Yes
+
+            </button>
+
+            <button
+                class="no-btn"
+                onclick="logoutNo()">
+
+                No
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+async function saveAttendance() {
+
+    const employeeId =
+        document.getElementById(
+            "employeeId"
+        ).value.trim();
+
+    const employeeName =
+        document.getElementById(
+            "employeeName"
+        ).value.trim();
+
+    const date =
+        document.getElementById(
+            "date"
+        ).value;
+
+    const status =
+        document.getElementById(
+            "status"
+        ).value;
+
+    const message =
+        document.getElementById(
+            "attendanceMessage"
+        );
+
+
+    if (
+        !employeeId ||
+        !employeeName ||
+        !date ||
+        !status
+    ) {
+
+        message.innerText =
+            "Please fill all attendance details.";
+
+        message.style.color = "red";
+
+        return;
+    }
+
+
+    const attendance = {
+
+        employeeId: employeeId,
+
+        employeeName: employeeName,
+
+        date: date,
+
+        status: status
+
+    };
+
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:8080/attendance",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            attendance
+                        )
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to save attendance"
+            );
+
+        }
+
+
+        message.innerText =
+            "Attendance saved successfully!";
+
+        message.style.color =
+            "green";
+
+
+        document.getElementById(
+            "employeeId"
+        ).value = "";
+
+        document.getElementById(
+            "employeeName"
+        ).value = "";
+
+        document.getElementById(
+            "date"
+        ).value = "";
+
+        document.getElementById(
+            "status"
+        ).value = "";
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        message.innerText =
+            "Cannot connect to Spring Boot server.";
+
+        message.style.color =
+            "red";
+
+    }
+
+}
+async function addHoliday() {
+
+    const date =
+        document.getElementById(
+            "holidayDate"
+        ).value;
+
+    const name =
+        document.getElementById(
+            "holidayName"
+        ).value.trim();
+
+    const message =
+        document.getElementById(
+            "holidayMessage"
+        );
+
+
+    if (
+        date === "" ||
+        name === ""
+    ) {
+
+        message.innerText =
+            "Please enter holiday date and name.";
+
+        message.style.color =
+            "red";
+
+        return;
+    }
+
+
+    const holiday = {
+
+        date: date,
+
+        holidayName: name
+
+    };
+
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:8080/holidays",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            holiday
+                        )
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to add holiday"
+            );
+
+        }
+
+
+        message.innerText =
+            "Holiday added successfully!";
+
+        message.style.color =
+            "green";
+
+
+        document.getElementById(
+            "holidayDate"
+        ).value = "";
+
+        document.getElementById(
+            "holidayName"
+        ).value = "";
+
+
+        loadHolidays();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        message.innerText =
+            "Cannot connect to Spring Boot.";
+
+        message.style.color =
+            "red";
+
+    }
+
+}
+async function loadHolidays() {
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:8080/holidays"
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to load holidays"
+            );
+
+        }
+
+
+        const holidays =
+            await response.json();
+
+
+        const body =
+            document.getElementById(
+                "holidayTableBody"
+            );
+
+
+        body.innerHTML = "";
+
+
+        holidays.forEach(
+            holiday => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${holiday.date}
+                    </td>
+
+                    <td>
+                        ${holiday.holidayName}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteHoliday('${holiday.id}')">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                `;
+
+
+                body.appendChild(row);
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+async function deleteHoliday(id) {
+
+    if (
+        !confirm(
+            "Delete this holiday?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:8080/holidays/"
+                + id,
+                {
+
+                    method: "DELETE"
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to delete holiday"
+            );
+
+        }
+
+
+        loadHolidays();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Cannot delete holiday."
+        );
+
+    }
+
+}
+function confirmLogout() {
+
+    document.getElementById(
+        "logoutPopup"
+    ).style.display = "flex";
+
+}
+
+
+function logoutYes() {
+
+    localStorage.clear();
+
+    sessionStorage.clear();
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+function logoutNo() {
+
+    document.getElementById(
+        "logoutPopup"
+    ).style.display = "none";
+
+}
+loadHolidays();
+
+</script>
+
+</body>
+
+</html>

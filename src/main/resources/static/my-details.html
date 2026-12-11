@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Details</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+            padding: 0;
+        }
+        .top-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px 25px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            margin-bottom: 25px;
+        }
+
+        .company-name {
+            font-size: 30px;
+            font-weight: bold;
+            color: #172554;
+            text-align: center;
+        }
+
+        .top-bar button {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            width: auto;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #dc2626;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .top-bar button:hover {
+            background: #b91c1c;
+        }
+        .logout-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logout-box {
+            background: white;
+            width: 320px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-box h3 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        .logout-box p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .logout-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .yes-btn,
+        .no-btn {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #e53935;
+            color: white;
+        }
+
+        .no-btn {
+            background: #777;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background: #c62828;
+        }
+
+        .no-btn:hover {
+            background: #555;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .title {
+            text-align: center;
+            color: #172554;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+        .profile {
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .details-section h2,
+        .documents-section h2 {
+            color: #172554;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #172554;
+            padding-bottom: 8px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            color: #222;
+            word-break: break-word;
+        }
+        .photo-box {
+            text-align: center;
+        }
+
+        .photo {
+            width: 200px;
+            height: 230px;
+            border: 2px solid #172554;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            background: #f5f6fa;
+            color: #777;
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .photo-title {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #172554;
+        }
+        .section {
+            margin-top: 35px;
+        }
+        .documents {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .document {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .document span {
+            font-weight: bold;
+        }
+
+        .submitted {
+            color: green;
+            margin-left: 10px;
+        }
+
+        .not-submitted {
+            color: #777;
+            margin-left: 10px;
+        }
+        .back-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            background: #172554;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: #243b7a;
+        }
+        @media (max-width: 700px) {
+
+            .top-bar {
+                padding: 15px 10px;
+            }
+
+            .company-name {
+                font-size: 22px;
+                padding-right: 70px;
+                padding-left: 10px;
+            }
+
+            .top-bar button {
+                right: 10px;
+                top: 12px;
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 0 10px 20px;
+                padding: 20px;
+            }
+
+            .title {
+                font-size: 26px;
+            }
+
+            .profile {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-box {
+                order: -1;
+                margin-bottom: 20px;
+            }
+
+            .detail-row {
+                grid-template-columns: 130px 1fr;
+                gap: 10px;
+            }
+
+            .documents {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+<div class="top-bar">
+
+    <div class="company-name">
+        SB Enterprises Private LTD
+    </div>
+
+    <button class="logout-btn" onclick="confirmLogout()">
+        Logout
+    </button>
+
+</div>
+
+
+<div class="container">
+
+    <h1 class="title">Employee Details</h1>
+    <div class="profile">
+        <div class="details-section">
+
+            <h2>Personal Information</h2>
+
+            <div class="detail-row">
+                <div class="label">Employee ID</div>
+                <div class="value" id="employeeId">
+                    Loading...
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">First Name</div>
+                <div class="value" id="firstName"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Last Name</div>
+                <div class="value" id="lastName"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Date of Birth</div>
+                <div class="value" id="dob"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Age</div>
+                <div class="value" id="age"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Gender</div>
+                <div class="value" id="gender"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Nationality</div>
+                <div class="value" id="nationality"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Education</div>
+                <div class="value" id="education"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Skills</div>
+                <div class="value" id="skills"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Department</div>
+                <div class="value" id="department">
+                    Loading...
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Employment Type</div>
+                <div class="value" id="employmentType"></div>
+            </div>
+
+            <div class="detail-row">
+                <div class="label">Experience</div>
+                <div class="value" id="experienceYears"></div>
+            </div>
+
+        </div>
+        <div class="photo-box">
+
+            <div class="photo" id="employeePhoto">
+
+                <img id="employeePhotoImage"
+                     alt="Employee Photo">
+
+                <span id="photoText">
+                    Photo Not Available
+                </span>
+
+            </div>
+
+            <div class="photo-title">
+                Employee Photo
+            </div>
+
+        </div>
+
+    </div>
+    <div class="section details-section">
+
+        <h2>Contact Information</h2>
+
+        <div class="detail-row">
+            <div class="label">Mobile</div>
+            <div class="value" id="mobile"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Alternate Mobile</div>
+            <div class="value" id="anotherMobile"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Email</div>
+            <div class="value" id="email"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">City</div>
+            <div class="value" id="city"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Address</div>
+            <div class="value" id="address"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">PIN Code</div>
+            <div class="value" id="pincode"></div>
+        </div>
+
+    </div>
+    <div class="section details-section">
+
+        <h2>Bank Account Details</h2>
+
+        <div class="detail-row">
+            <div class="label">Account Holder</div>
+            <div class="value" id="accountHolder"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Account Number</div>
+            <div class="value" id="accountNumber"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Bank Name</div>
+            <div class="value" id="bankName"></div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">IFSC Code</div>
+            <div class="value" id="ifsc"></div>
+        </div>
+
+    </div>
+    <div class="section documents-section">
+
+        <h2>Submitted Documents</h2>
+
+        <div class="documents">
+
+            <div class="document">
+                🪪 <span>Aadhaar Card</span>
+                <span class="submitted">Submitted</span>
+            </div>
+
+            <div class="document">
+                🎓 <span>Education Certificate</span>
+                <span class="submitted">Submitted</span>
+            </div>
+
+            <div class="document">
+                💼 <span>Experience Certificate</span>
+                <span class="not-submitted">Optional</span>
+            </div>
+
+            <div class="document">
+                📘 <span>Bank Passbook</span>
+                <span class="submitted">Submitted</span>
+            </div>
+
+            <div class="document">
+                📷 <span>Photo</span>
+                <span class="submitted">Submitted</span>
+            </div>
+
+            <div class="document">
+                ✍️ <span>Signature</span>
+                <span class="submitted">Submitted</span>
+            </div>
+
+        </div>
+
+    </div>
+    <button class="back-btn"
+            onclick="location.href='employeelogin.html'">
+        ← Back to Dashboard
+    </button>
+
+</div>
+<div id="logoutPopup" class="logout-popup">
+
+    <div class="logout-box">
+
+        <h3>Logout</h3>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div class="logout-actions">
+
+            <button class="yes-btn"
+                    onclick="logoutYes()">
+                Yes
+            </button>
+
+            <button class="no-btn"
+                    onclick="logoutNo()">
+                No
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    const employeeId =
+        localStorage.getItem("employeeId") ||
+        sessionStorage.getItem("employeeId");
+
+    console.log(
+        "Logged Employee ID:",
+        employeeId
+    );
+    if (!employeeId) {
+
+        alert("Please login first.");
+
+        window.location.href =
+            "login.html";
+
+    } else {
+        fetch(
+            "http://localhost:8080/employees/employee-id/"
+            + encodeURIComponent(employeeId)
+        )
+
+        .then(response => {
+
+            console.log(
+                "Response status:",
+                response.status
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Employee not found. Status: "
+                    + response.status
+                );
+
+            }
+
+            return response.json();
+
+        })
+
+        .then(employee => {
+
+            console.log(
+                "Employee data:",
+                employee
+            );
+
+            if (!employee) {
+
+                alert(
+                    "Employee details not found."
+                );
+
+                return;
+            }
+            document.getElementById(
+                "employeeId"
+            ).textContent =
+                employee.employeeId ||
+                employeeId;
+            if (employee.employeeId) {
+
+                const photoImage =
+                    document.getElementById(
+                        "employeePhotoImage"
+                    );
+
+                const photoText =
+                    document.getElementById(
+                        "photoText"
+                    );
+
+                photoImage.src =
+                    "http://localhost:8080/employee-documents/photo/"
+                    + encodeURIComponent(
+                        employee.employeeId
+                    );
+
+                photoImage.onload =
+                    function () {
+
+                        photoImage.style.display =
+                            "block";
+
+                        photoText.style.display =
+                            "none";
+                    };
+
+                photoImage.onerror =
+                    function () {
+
+                        photoImage.style.display =
+                            "none";
+
+                        photoText.style.display =
+                            "block";
+                    };
+            }
+            document.getElementById(
+                "firstName"
+            ).textContent =
+                employee.firstName || "";
+
+            document.getElementById(
+                "lastName"
+            ).textContent =
+                employee.lastName || "";
+
+            document.getElementById(
+                "dob"
+            ).textContent =
+                employee.dob || "";
+
+            document.getElementById(
+                "age"
+            ).textContent =
+                employee.age
+                    ? employee.age + " Years"
+                    : "";
+
+            document.getElementById(
+                "gender"
+            ).textContent =
+                employee.gender || "";
+
+            document.getElementById(
+                "nationality"
+            ).textContent =
+                employee.nationality || "";
+
+            document.getElementById(
+                "education"
+            ).textContent =
+                employee.education || "";
+
+            document.getElementById(
+                "skills"
+            ).textContent =
+                employee.skills || "";
+            document.getElementById(
+                "department"
+            ).textContent =
+                employee.department ||
+                "Department Not Fixed";
+            document.getElementById(
+                "employmentType"
+            ).textContent =
+                employee.employmentCategory ||
+                employee.employmentType ||
+                "Not Set";
+            document.getElementById(
+                "experienceYears"
+            ).textContent =
+                employee.experienceYears ||
+                "N/A";
+            document.getElementById(
+                "mobile"
+            ).textContent =
+                employee.mobile || "";
+
+            document.getElementById(
+                "anotherMobile"
+            ).textContent =
+                employee.anotherMobile ||
+                "N/A";
+
+            document.getElementById(
+                "email"
+            ).textContent =
+                employee.email || "";
+
+            document.getElementById(
+                "city"
+            ).textContent =
+                employee.city || "";
+
+            document.getElementById(
+                "address"
+            ).textContent =
+                employee.address || "";
+
+            document.getElementById(
+                "pincode"
+            ).textContent =
+                employee.pincode || "";
+            document.getElementById(
+                "accountHolder"
+            ).textContent =
+                employee.accountHolder || "";
+
+            document.getElementById(
+                "accountNumber"
+            ).textContent =
+                employee.accountNumber || "";
+
+            document.getElementById(
+                "bankName"
+            ).textContent =
+                employee.bankName || "";
+
+            document.getElementById(
+                "ifsc"
+            ).textContent =
+                employee.ifsc || "";
+
+        })
+
+        .catch(error => {
+
+            console.error(
+                "ERROR:",
+                error
+            );
+
+            alert(
+                "Unable to load employee details."
+            );
+
+        });
+
+    }
+    function confirmLogout() {
+
+        document.getElementById(
+            "logoutPopup"
+        ).style.display = "flex";
+    }
+
+
+    function logoutYes() {
+
+        localStorage.clear();
+        sessionStorage.clear();
+
+        window.location.href =
+            "login.html";
+    }
+
+
+    function logoutNo() {
+
+        document.getElementById(
+            "logoutPopup"
+        ).style.display = "none";
+    }
+
+</script>
+
+</body>
+</html>

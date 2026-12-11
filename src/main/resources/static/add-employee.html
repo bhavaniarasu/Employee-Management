@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Employee - Manager</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+        .header {
+            background: linear-gradient(
+                135deg,
+                #1e3c72,
+                #2a5298
+            );
+
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .company-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #c62828;
+        }
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+        }
+        .employee-card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 20px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+        }
+
+        .employee-card h2 {
+            margin-top: 0;
+            color: #1e3c72;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .detail {
+            background: #f7f9fc;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .detail strong {
+            display: block;
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .btn {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 8px;
+        }
+
+        .view-btn {
+            background: #1976d2;
+            color: white;
+        }
+
+        .approve-btn {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .modal {
+            display: none;
+
+            position: fixed;
+            z-index: 1000;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0,0,0,0.6);
+
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+
+            width: 90%;
+            max-width: 850px;
+
+            margin: 40px auto;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+
+            right: 20px;
+            top: 15px;
+
+            font-size: 28px;
+
+            cursor: pointer;
+
+            color: #555;
+        }
+
+        .modal-content h2 {
+            color: #1e3c72;
+            margin-top: 0;
+        }
+
+        .full-details {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 10px;
+        }
+
+        .full-detail {
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .full-detail strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #444;
+        }
+        .documents {
+            margin-top: 25px;
+        }
+
+        .documents h3 {
+            color: #1e3c72;
+        }
+
+        .document-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f5f7fa;
+            border-radius: 8px;
+        }
+
+        .document-item a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            color: #777;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="header">
+
+        <div class="company-name">
+            SB Enterprises Private LTD
+        </div>
+
+        <button class="logout-btn"
+                onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="container">
+
+        <h1>
+            Add Employee - Pending Approvals
+        </h1>
+
+        <div id="employeeList"
+             class="loading">
+
+            Loading employees...
+
+        </div>
+
+    </div>
+    <div id="detailsModal"
+         class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-btn"
+                  onclick="closeModal()">
+                &times;
+            </span>
+
+            <h2>
+                Employee Details
+            </h2>
+
+            <div id="employeeDetails"
+                 class="full-details">
+            </div>
+
+            <div class="documents">
+
+                <h3>
+                    Uploaded Documents
+                </h3>
+
+                <div id="documentsList">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        async function loadPendingEmployees() {
+
+            const list =
+                document.getElementById(
+                    "employeeList"
+                );
+
+            list.innerHTML =
+                '<div class="loading">Loading employees...</div>';
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/employees/pending"
+                    );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to load employees"
+                    );
+                }
+
+                const employees =
+                    await response.json();
+
+                if (!employees
+                    || employees.length === 0) {
+
+                    list.innerHTML =
+                        '<div class="empty">' +
+                        'No pending employee registrations.' +
+                        '</div>';
+
+                    return;
+                }
+
+                list.innerHTML = "";
+
+                employees.forEach(
+                    employee => {
+
+                        const card =
+                            document.createElement(
+                                "div"
+                            );
+
+                        card.className =
+                            "employee-card";
+
+                        const fullName =
+                            (
+                                employee.firstName || ""
+                            )
+                            + " "
+                            + (
+                                employee.lastName || ""
+                            );
+
+                        card.innerHTML = `
+
+                            <h2>
+                                ${escapeHtml(fullName.trim())}
+                            </h2>
+
+                            <div class="details-grid">
+
+                                <div class="detail">
+                                    <strong>Employee ID</strong>
+                                    ${escapeHtml(
+                                        employee.employeeId || "-"
+                                    )}
+                                </div>
+
+                                <div class="detail">
+                                    <strong>Email</strong>
+                                    ${escapeHtml(
+                                        employee.email || "-"
+                                    )}
+                                </div>
+
+                                <div class="detail">
+                                    <strong>Mobile</strong>
+                                    ${escapeHtml(
+                                        employee.mobile || "-"
+                                    )}
+                                </div>
+
+                                <div class="detail">
+                                    <strong>Education</strong>
+                                    ${escapeHtml(
+                                        employee.education || "-"
+                                    )}
+                                </div>
+
+                                <div class="detail">
+                                    <strong>Employment Type</strong>
+                                    ${escapeHtml(
+                                        employee.employmentType || "-"
+                                    )}
+                                </div>
+
+                                <div class="detail">
+                                    <strong>Status</strong>
+
+                                    <span class="status pending">
+                                        PENDING
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="btn view-btn"
+                                onclick="viewDetails(
+                                    '${escapeJs(employee.employeeId)}'
+                                )">
+
+                                View Details & Documents
+
+                            </button>
+
+                            <button
+                                class="btn approve-btn"
+                                onclick="approveEmployee(
+                                    '${escapeJs(employee.employeeId)}'
+                                )">
+
+                                Approve & Set Salary
+
+                            </button>
+
+                            <button
+                                class="btn reject-btn"
+                                onclick="rejectEmployee(
+                                    '${escapeJs(employee.employeeId)}'
+                                )">
+
+                                Reject
+
+                            </button>
+                        `;
+
+                        list.appendChild(card);
+                    }
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                list.innerHTML =
+                    '<div class="empty">' +
+                    'Unable to load employees.' +
+                    '<br><br>' +
+                    'Make sure Spring Boot is running.' +
+                    '</div>';
+            }
+        }
+        async function approveEmployee(employeeId) {
+
+            // Ask Manager for Basic Salary
+            const salaryInput =
+                prompt(
+                    "Enter Basic Salary for " +
+                    employeeId +
+                    ":"
+                );
+
+            if (salaryInput === null) {
+                return;
+            }
+
+            const basicSalary =
+                parseFloat(
+                    salaryInput.trim()
+                );
+
+            if (
+                isNaN(basicSalary)
+                || basicSalary <= 0
+            ) {
+
+                alert(
+                    "Please enter a valid Basic Salary."
+                );
+
+                return;
+            }
+            const confirmed =
+                confirm(
+                    "Employee ID: "
+                    + employeeId
+                    + "\nBasic Salary: ₹"
+                    + basicSalary
+                    + "\n\n"
+                    + "Do you want to approve this employee?"
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+
+                const url =
+                    "http://localhost:8080/employees/approve/"
+                    + encodeURIComponent(employeeId)
+                    + "?basicSalary="
+                    + encodeURIComponent(basicSalary);
+
+                const response =
+                    await fetch(
+                        url,
+                        {
+                            method: "PUT"
+                        }
+                    );
+
+                if (!response.ok) {
+
+                    const errorText =
+                        await response.text();
+
+                    alert(
+                        "Approval failed.\n\n"
+                        + errorText
+                    );
+
+                    return;
+                }
+
+                alert(
+                    "Employee approved successfully!"
+                    + "\n\nEmployee ID: "
+                    + employeeId
+                    + "\nBasic Salary: ₹"
+                    + basicSalary
+                );
+                loadPendingEmployees();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Unable to connect to server."
+                );
+            }
+        }
+        async function rejectEmployee(employeeId) {
+
+            const confirmed =
+                confirm(
+                    "Are you sure you want to reject "
+                    + employeeId
+                    + "?"
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/employees/reject/"
+                        + encodeURIComponent(employeeId),
+                        {
+                            method: "PUT"
+                        }
+                    );
+
+                if (!response.ok) {
+
+                    const errorText =
+                        await response.text();
+
+                    alert(
+                        "Rejection failed.\n\n"
+                        + errorText
+                    );
+
+                    return;
+                }
+
+                alert(
+                    "Employee rejected successfully."
+                );
+
+                loadPendingEmployees();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Unable to connect to server."
+                );
+            }
+        }
+        async function viewDetails(employeeId) {
+
+            const modal =
+                document.getElementById(
+                    "detailsModal"
+                );
+
+            const details =
+                document.getElementById(
+                    "employeeDetails"
+                );
+
+            const documents =
+                document.getElementById(
+                    "documentsList"
+                );
+
+            modal.style.display = "block";
+
+            details.innerHTML =
+                "<p>Loading employee details...</p>";
+
+            documents.innerHTML = "";
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/employees/employee-id/"
+                        + encodeURIComponent(employeeId)
+                    );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Employee not found"
+                    );
+                }
+
+                const employee =
+                    await response.json();
+
+                details.innerHTML = `
+
+                    ${detailHtml(
+                        "Employee ID",
+                        employee.employeeId
+                    )}
+
+                    ${detailHtml(
+                        "First Name",
+                        employee.firstName
+                    )}
+
+                    ${detailHtml(
+                        "Last Name",
+                        employee.lastName
+                    )}
+
+                    ${detailHtml(
+                        "Date of Birth",
+                        employee.dob
+                    )}
+
+                    ${detailHtml(
+                        "Age",
+                        employee.age
+                    )}
+
+                    ${detailHtml(
+                        "Gender",
+                        employee.gender
+                    )}
+
+                    ${detailHtml(
+                        "Nationality",
+                        employee.nationality
+                    )}
+
+                    ${detailHtml(
+                        "Education",
+                        employee.education
+                    )}
+
+                    ${detailHtml(
+                        "Skills",
+                        employee.skills
+                    )}
+
+                    ${detailHtml(
+                        "Employment Type",
+                        employee.employmentType
+                    )}
+
+                    ${detailHtml(
+                        "Experience Years",
+                        employee.experienceYears
+                    )}
+
+                    ${detailHtml(
+                        "Email",
+                        employee.email
+                    )}
+
+                    ${detailHtml(
+                        "Mobile",
+                        employee.mobile
+                    )}
+
+                    ${detailHtml(
+                        "Another Mobile",
+                        employee.anotherMobile
+                    )}
+
+                    ${detailHtml(
+                        "City",
+                        employee.city
+                    )}
+
+                    ${detailHtml(
+                        "Address",
+                        employee.address
+                    )}
+
+                    ${detailHtml(
+                        "Pincode",
+                        employee.pincode
+                    )}
+
+                    ${detailHtml(
+                        "Aadhaar",
+                        employee.aadhaar
+                    )}
+
+                    ${detailHtml(
+                        "PAN",
+                        employee.pan
+                    )}
+
+                    ${detailHtml(
+                        "Account Holder",
+                        employee.accountHolder
+                    )}
+
+                    ${detailHtml(
+                        "Account Number",
+                        employee.accountNumber
+                    )}
+
+                    ${detailHtml(
+                        "Bank Name",
+                        employee.bankName
+                    )}
+
+                    ${detailHtml(
+                        "IFSC",
+                        employee.ifsc
+                    )}
+
+                    ${detailHtml(
+                        "Employee Type",
+                        employee.employeeType
+                    )}
+
+                    ${detailHtml(
+                        "Status",
+                        employee.status
+                    )}
+
+                    ${detailHtml(
+                        "Basic Salary",
+                        employee.basicSalary
+                            ? "₹" + employee.basicSalary
+                            : "Not Set"
+                    )}
+
+                `;
+
+                loadDocuments(employeeId);
+
+            } catch (error) {
+
+                console.error(error);
+
+                details.innerHTML =
+                    "<p>Unable to load employee details.</p>";
+            }
+        }
+        async function loadDocuments(employeeId) {
+
+            const documents =
+                document.getElementById(
+                    "documentsList"
+                );
+
+            documents.innerHTML =
+                "<p>Checking documents...</p>";
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/employee-documents/status/"
+                        + encodeURIComponent(employeeId)
+                    );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Document status failed"
+                    );
+                }
+
+                const status =
+                    await response.json();
+
+                const documentData = [
+
+                    {
+                        name: "Photo",
+                        key: "photo",
+                        url:
+                            "/employee-documents/photo/"
+                            + employeeId
+                    },
+
+                    {
+                        name: "Signature",
+                        key: "signature",
+                        url:
+                            "/employee-documents/signature/"
+                            + employeeId
+                    },
+
+                    {
+                        name: "Aadhaar Document",
+                        key: "aadhaar",
+                        url:
+                            "/employee-documents/aadhaar/"
+                            + employeeId
+                    },
+
+                    {
+                        name: "Education Document",
+                        key: "education",
+                        url:
+                            "/employee-documents/education/"
+                            + employeeId
+                    },
+
+                    {
+                        name: "Experience Document",
+                        key: "experience",
+                        url:
+                            "/employee-documents/experience/"
+                            + employeeId
+                    },
+
+                    {
+                        name: "Bank Document",
+                        key: "bank",
+                        url:
+                            "/employee-documents/bank/"
+                            + employeeId
+                    },
+
+                    {
+                        name: "Resume",
+                        key: "resume",
+                        url:
+                            "/employee-documents/resume/"
+                            + employeeId
+                    },
+
+                    {
+                        name: "Other Document",
+                        key: "other",
+                        url:
+                            "/employee-documents/other/"
+                            + employeeId
+                    }
+
+                ];
+
+                documents.innerHTML = "";
+
+                documentData.forEach(
+                    doc => {
+
+                        const exists =
+                            status[doc.key];
+
+                        const div =
+                            document.createElement(
+                                "div"
+                            );
+
+                        div.className =
+                            "document-item";
+
+                        if (exists) {
+
+                            div.innerHTML =
+                                `
+                                <strong>
+                                    ${doc.name}
+                                </strong>
+
+                                <a
+                                    href="http://localhost:8080${doc.url}"
+                                    target="_blank">
+
+                                    View Document
+
+                                </a>
+                                `;
+
+                        } else {
+
+                            div.innerHTML =
+                                `
+                                <strong>
+                                    ${doc.name}
+                                </strong>
+
+                                <span>
+                                    Not Uploaded
+                                </span>
+                                `;
+                        }
+
+                        documents.appendChild(div);
+                    }
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                documents.innerHTML =
+                    "<p>Unable to check documents.</p>";
+            }
+        }
+        function detailHtml(label, value) {
+
+            if (
+                value === null
+                || value === undefined
+                || value === ""
+            ) {
+
+                value = "-";
+            }
+
+            return `
+                <div class="full-detail">
+
+                    <strong>
+                        ${escapeHtml(label)}
+                    </strong>
+
+                    ${escapeHtml(String(value))}
+
+                </div>
+            `;
+        }
+        function closeModal() {
+
+            document.getElementById(
+                "detailsModal"
+            ).style.display = "none";
+        }
+        window.onclick = function(event) {
+
+            const modal =
+                document.getElementById(
+                    "detailsModal"
+                );
+
+            if (event.target === modal) {
+
+                modal.style.display = "none";
+            }
+        };
+        function escapeHtml(value) {
+
+            if (
+                value === null
+                || value === undefined
+            ) {
+                return "";
+            }
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+        function escapeJs(value) {
+
+            if (
+                value === null
+                || value === undefined
+            ) {
+                return "";
+            }
+
+            return String(value)
+                .replace(/\\/g, "\\\\")
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '\\"')
+                .replace(/\n/g, "\\n")
+                .replace(/\r/g, "\\r");
+        }
+        function logout() {
+
+            localStorage.clear();
+            sessionStorage.clear();
+
+            window.location.href =
+                "login.html";
+        }
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                loadPendingEmployees();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resignation - SB Enterprises Private LTD</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .company-name {
+            color: #172554;
+            font-size: 27px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            padding: 10px 15px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .logout-btn {
+            position: absolute;
+            right: 20px;
+            padding: 10px 15px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .header {
+            padding: 35px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 34px;
+        }
+
+        .header p {
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px #00000012;
+        }
+
+        .employee-info {
+            padding: 15px 18px;
+            margin-bottom: 25px;
+            background: #eff6ff;
+            border-radius: 9px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        h2 {
+            color: #1e3c72;
+            text-align: center;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            background: #f8fafc;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 7px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button-row button {
+            flex: 1;
+            min-width: 150px;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .cancel-btn {
+            background: #64748b;
+            color: white;
+        }
+
+        .message {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 8px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-panel {
+            margin-top: 30px;
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .status-panel h2 {
+            margin-top: 0;
+        }
+
+        .status-panel p {
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .footer {
+            margin: 30px 0 20px;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .logout-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            background: #00000080;
+        }
+
+        .logout-box {
+            width: 320px;
+            max-width: 90%;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .logout-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logout-actions button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .yes-btn {
+            background: #dc2626;
+        }
+
+        .no-btn {
+            background: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                padding: 18px 8px;
+            }
+
+            .company-name {
+                max-width: 48%;
+                font-size: 17px;
+            }
+
+            .back-btn {
+                left: 6px;
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .logout-btn {
+                right: 6px;
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .container {
+                width: 93%;
+                padding: 20px 16px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button class="back-btn" onclick="goBackToDashboard()">← Dashboard</button>
+        <div class="company-name">SB Enterprises Private LTD</div>
+        <button class="logout-btn" onclick="confirmLogout()">Logout</button>
+    </div>
+
+    <div class="header">
+        <h1>Resignation / Leaving Letter</h1>
+        <p>Submit your leaving letter for management approval</p>
+    </div>
+
+    <div class="container">
+        <div class="employee-info">
+            <div><strong>Employee Name:</strong> <span id="employeeName">Loading...</span></div>
+            <div><strong>Employee ID:</strong> <span id="employeeId">Loading...</span></div>
+            <div><strong>Department:</strong> <span id="department">-</span></div>
+        </div>
+
+        <h2>Leaving Letter Submission</h2>
+
+        <form id="resignationForm">
+            <div class="form-group">
+                <label for="leavingDate">Proposed Leaving Date</label>
+                <input type="date" id="leavingDate" name="leavingDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="leavingReason">Reason for Leaving</label>
+                <textarea id="leavingReason" name="leavingReason" placeholder="Enter your reason for leaving" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="letter">Upload Leaving Letter</label>
+                <input
+                    type="file"
+                    id="letter"
+                    name="letter"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+                    required
+                >
+                <span class="help-text">Allowed formats: PDF, JPG, PNG and WEBP. Maximum file size: 5 MB.</span>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Leaving Letter</button>
+                <button type="button" class="cancel-btn" onclick="goBackToDashboard()">Cancel</button>
+            </div>
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div class="status-panel">
+            <h2>My Resignation Status</h2>
+            <p id="statusText">Check your latest resignation application status below.</p>
+            <div id="statusDetails"></div>
+            <div class="button-row">
+                <button type="button" class="submit-btn" onclick="checkResignationStatus()">Refresh Status</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Employee Management System © 2026
+    </div>
+
+    <div id="logoutPopup" class="logout-popup">
+        <div class="logout-box">
+            <h3>Logout</h3>
+            <p>Are you sure you want to logout?</p>
+            <div class="logout-actions">
+                <button class="yes-btn" onclick="logoutYes()">Yes</button>
+                <button class="no-btn" onclick="logoutNo()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentEmployee = null;
+
+        function getEmployeeId() {
+            return localStorage.getItem("employeeId") ||
+                   sessionStorage.getItem("employeeId");
+        }
+
+        function getEmployeeName(employee) {
+            if (employee.employeeName) {
+                return employee.employeeName;
+            }
+
+            return (
+                (employee.firstName || "") + " " +
+                (employee.lastName || "")
+            ).trim() || "-";
+        }
+
+        function getDepartment(employee) {
+            return employee.department ||
+                   employee.departmentName ||
+                   employee.dept ||
+                   "-";
+        }
+
+        function goBackToDashboard() {
+            window.location.href = "employeelogin.html";
+        }
+
+        function showMessage(message, isSuccess) {
+            const element = document.getElementById("message");
+            element.className = "message " + (isSuccess ? "success" : "error");
+            element.innerText = message;
+        }
+
+        async function loadEmployee() {
+            const employeeId = getEmployeeId();
+
+            if (!employeeId) {
+                showMessage("Employee ID not found. Please login again.", false);
+                document.getElementById("submitBtn").disabled = true;
+                return;
+            }
+
+            document.getElementById("employeeId").innerText = employeeId;
+
+            try {
+                const response = await fetch(
+                    "http://localhost:8080/employees/employee-id/" +
+                    encodeURIComponent(employeeId)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve employee information.");
+                }
+
+                currentEmployee = await response.json();
+
+                document.getElementById("employeeName").innerText =
+                    getEmployeeName(currentEmployee);
+
+                document.getElementById("department").innerText =
+                    getDepartment(currentEmployee);
+
+                const status = String(
+                    currentEmployee.status || "PENDING"
+                ).toUpperCase();
+
+                if (status !== "APPROVED") {
+                    document.getElementById("submitBtn").disabled = true;
+                    showMessage(
+                        "Only approved employees can submit a leaving letter.",
+                        false
+                    );
+                } else if (currentEmployee.resigned === true) {
+                    document.getElementById("submitBtn").disabled = true;
+                    showMessage(
+                        "Your resignation has already been approved.",
+                        false
+                    );
+                }
+
+                await checkResignationStatus();
+
+            } catch (error) {
+                showMessage(
+                    error.message || "Unable to connect to the server.",
+                    false
+                );
+            }
+        }
+
+        document.getElementById("resignationForm").addEventListener(
+            "submit",
+            async function(event) {
+                event.preventDefault();
+
+                const employeeId = getEmployeeId();
+
+                if (!employeeId || !currentEmployee) {
+                    showMessage(
+                        "Employee information is unavailable. Please login again.",
+                        false
+                    );
+                    return;
+                }
+
+                if (
+                    String(currentEmployee.status || "").toUpperCase() !== "APPROVED" ||
+                    currentEmployee.resigned === true
+                ) {
+                    showMessage(
+                        "Your employee status does not allow a new resignation request.",
+                        false
+                    );
+                    return;
+                }
+
+                const file = document.getElementById("letter").files[0];
+
+                if (!file) {
+                    showMessage("Please upload your leaving letter.", false);
+                    return;
+                }
+
+                const allowedTypes = [
+                    "application/pdf",
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+                    showMessage(
+                        "Upload a PDF, JPG, PNG or WEBP file.",
+                        false
+                    );
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    showMessage(
+                        "File size must be 5 MB or less.",
+                        false
+                    );
+                    return;
+                }
+
+                const leavingDate = document.getElementById("leavingDate").value;
+                const leavingReason = document.getElementById("leavingReason").value.trim();
+
+                if (!leavingDate || !leavingReason) {
+                    showMessage(
+                        "Please enter the leaving date and reason.",
+                        false
+                    );
+                    return;
+                }
+
+                const selectedDate = new Date(leavingDate + "T00:00:00");
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                if (selectedDate < today) {
+                    showMessage(
+                        "The proposed leaving date cannot be in the past.",
+                        false
+                    );
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append("employeeId", employeeId);
+                formData.append("employeeName", getEmployeeName(currentEmployee));
+                formData.append("leavingDate", leavingDate);
+                formData.append("leavingReason", leavingReason);
+                formData.append("letter", file);
+
+                const submitButton = document.getElementById("submitBtn");
+                submitButton.disabled = true;
+                submitButton.innerText = "Submitting...";
+
+                try {
+                    const response = await fetch(
+                        "http://localhost:8080/resignations/submit",
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+                    const result = await response.json().catch(() => ({}));
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.message || "Unable to submit leaving letter."
+                        );
+                    }
+
+                    showMessage(
+                        result.message ||
+                        "Leaving letter submitted successfully. Waiting for manager approval.",
+                        true
+                    );
+
+                    document.getElementById("resignationForm").reset();
+
+                    await checkResignationStatus();
+
+                } catch (error) {
+                    showMessage(
+                        error.message || "Unable to connect to the server.",
+                        false
+                    );
+                } finally {
+                    submitButton.innerText = "Submit Leaving Letter";
+
+                    if (
+                        currentEmployee &&
+                        currentEmployee.resigned !== true &&
+                        String(currentEmployee.status || "").toUpperCase() === "APPROVED"
+                    ) {
+                        submitButton.disabled = false;
+                    }
+                }
+            }
+        );
+
+        async function checkResignationStatus() {
+            const employeeId = getEmployeeId();
+            const statusText = document.getElementById("statusText");
+            const details = document.getElementById("statusDetails");
+
+            if (!employeeId) {
+                statusText.innerText = "Employee ID not found. Please login again.";
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:8080/resignations");
+
+                if (!response.ok) {
+                    statusText.innerText =
+                        "Unable to retrieve resignation status.";
+                    return;
+                }
+
+                const resignations = await response.json();
+
+                const ownRequests = resignations.filter(
+                    item => String(item.employeeId) === String(employeeId)
+                );
+
+                ownRequests.sort((a, b) =>
+                    String(b.submittedAt || "").localeCompare(
+                        String(a.submittedAt || "")
+                    )
+                );
+
+                details.replaceChildren();
+
+                if (ownRequests.length === 0) {
+                    statusText.innerText =
+                        "No leaving letter has been submitted yet.";
+                    return;
+                }
+
+                const latest = ownRequests[0];
+                const status = String(latest.status || "PENDING").toUpperCase();
+
+                statusText.replaceChildren();
+
+                const statusLabel = document.createElement("span");
+                statusLabel.className = "status-label";
+                statusLabel.innerText = status;
+                statusText.appendChild(statusLabel);
+
+                const rows = [
+                    ["Submitted Date", latest.submittedAt || "Not available"],
+                    ["Proposed Leaving Date", latest.leavingDate || "Not provided"],
+                    ["Reason", latest.leavingReason || "Not provided"]
+                ];
+
+                rows.forEach(([label, value]) => {
+                    const paragraph = document.createElement("p");
+                    const strong = document.createElement("strong");
+
+                    strong.innerText = label + ": ";
+                    paragraph.appendChild(strong);
+                    paragraph.appendChild(
+                        document.createTextNode(String(value))
+                    );
+
+                    details.appendChild(paragraph);
+                });
+
+                if (status === "PENDING") {
+                    const paragraph = document.createElement("p");
+                    paragraph.innerText =
+                        "Your leaving letter is waiting for manager approval.";
+                    details.appendChild(paragraph);
+                }
+
+                if (status === "APPROVED") {
+                    const paragraph = document.createElement("p");
+                    paragraph.innerText =
+                        "Your resignation has been approved by the management.";
+                    details.appendChild(paragraph);
+
+                    document.getElementById("submitBtn").disabled = true;
+                }
+
+                if (status === "REJECTED") {
+                    const paragraph = document.createElement("p");
+                    paragraph.innerText =
+                        "Your resignation request was rejected by the management.";
+                    details.appendChild(paragraph);
+                }
+
+            } catch (error) {
+                statusText.innerText =
+                    "Unable to connect to the server to check status.";
+            }
+        }
+
+        function confirmLogout() {
+            document.getElementById("logoutPopup").style.display = "flex";
+        }
+
+        function logoutYes() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        function logoutNo() {
+            document.getElementById("logoutPopup").style.display = "none";
+        }
+
+        document.addEventListener("DOMContentLoaded", loadEmployee);
+    </script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manager Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px 25px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+
+        .company-name {
+            font-size: 30px;
+            font-weight: bold;
+            color: #172554;
+            text-align: center;
+        }
+
+        .top-bar button {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            width: auto;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #dc2626;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .top-bar button:hover {
+            background: #b91c1c;
+        }
+
+        /* LOGOUT POPUP */
+
+        .logout-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logout-box {
+            background: white;
+            width: 320px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-box h3 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        .logout-box p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .logout-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .yes-btn,
+        .no-btn {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #e53935;
+            color: white;
+        }
+
+        .no-btn {
+            background: #777;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background: #c62828;
+        }
+
+        .no-btn:hover {
+            background: #555;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(135deg, #4b0082, #8e2de2);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+            font-family: Georgia, serif;
+        }
+
+        .header p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            width: 80%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .dashboard h2 {
+            color: #4b0082;
+            font-family: Georgia, serif;
+            margin-bottom: 30px;
+        }
+
+        /* SERVICES */
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .service-box {
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .service-box h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .service-box button {
+            background: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .service-box button:hover {
+            background: #eeeeee;
+        }
+
+        /* DIFFERENT COLOURS */
+
+        .employees {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .add {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .salary {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+        }
+
+        .update {
+            background: linear-gradient(135deg, #396afc, #2948ff);
+        }
+
+        .pf {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+        }
+
+        .attendance {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+        }
+
+        .resigned {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #777;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .top-bar {
+                padding: 15px 10px;
+            }
+
+            .company-name {
+                font-size: 22px;
+                padding-right: 70px;
+                padding-left: 10px;
+            }
+
+            .top-bar button {
+                right: 10px;
+                top: 12px;
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                width: 92%;
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+
+        <div class="company-name">
+            SB Enterprises Private LTD
+        </div>
+
+        <button class="logout-btn" onclick="confirmLogout()">
+            Logout
+        </button>
+
+    </div>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>Manager Dashboard</h1>
+
+        <p>Welcome to Manager Services</p>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard">
+
+        <h2>Manager Services</h2>
+
+        <div class="services">
+
+            <!-- View Employees -->
+
+            <div class="service-box employees">
+
+                <h3>👥 Employee List</h3>
+
+                <button onclick="location.href='employee-list.html'">
+                    View Employees
+                </button>
+
+            </div>
+
+            <!-- Add Employee -->
+
+            <div class="service-box add">
+
+                <h3>➕ Add Employee</h3>
+
+                <button onclick="location.href='add-employee.html'">
+                    Add Employee
+                </button>
+
+            </div>
+
+            <!-- Salary -->
+
+            <div class="service-box salary">
+
+                <h3>💰 Salary Management</h3>
+
+                <button onclick="location.href='salary-management.html'">
+                    Manage Salary
+                </button>
+
+            </div>
+
+            <!-- Update -->
+
+            <div class="service-box update">
+
+                <h3>✏️ Update Employee</h3>
+
+                <button onclick="location.href='update-employee.html'">
+                    Update Details
+                </button>
+
+            </div>
+
+            <!-- PF -->
+
+            <div class="service-box pf">
+
+                <h3>📄 PF Management</h3>
+
+                <button onclick="location.href='pf-management.html'">
+                    View PF
+                </button>
+
+            </div>
+
+            <!-- Attendance -->
+
+            <div class="service-box attendance">
+
+                <h3>📅 Attendance Management</h3>
+
+                <button onclick="location.href='Attendance.html'">
+                    Manage Attendance
+                </button>
+
+            </div>
+
+            <!-- Resigned Employees -->
+
+            <div class="service-box resigned">
+
+                <h3>📋 Resigned Employees</h3>
+
+                <button onclick="location.href='resigned-employees.html'">
+                    View Resignations
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        Employee Management System © 2026
+    </div>
+
+    <!-- LOGOUT CONFIRMATION POPUP -->
+
+    <div id="logoutPopup" class="logout-popup">
+
+        <div class="logout-box">
+
+            <h3>Logout</h3>
+
+            <p>Are you sure you want to logout?</p>
+
+            <div class="logout-actions">
+
+                <button class="yes-btn" onclick="logoutYes()">
+                    Yes
+                </button>
+
+                <button class="no-btn" onclick="logoutNo()">
+                    No
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+    /* MANAGER ROLE CHECK */
+
+    const role = sessionStorage.getItem("role");
+
+    if (role !== "MANAGER") {
+
+        sessionStorage.removeItem("role");
+
+        localStorage.removeItem("username");
+        localStorage.removeItem("role");
+        localStorage.removeItem("employeeId");
+
+        window.location.replace("login.html");
+
+    }
+
+    /* BROWSER BACK BUTTON HANDLING */
+
+    history.pushState(
+        { page: "dashboard" },
+        "",
+        window.location.href
+    );
+
+    window.addEventListener("popstate", function () {
+
+        sessionStorage.removeItem("role");
+
+        localStorage.removeItem("username");
+        localStorage.removeItem("role");
+        localStorage.removeItem("employeeId");
+
+        window.location.replace("login.html");
+
+    });
+
+    /* LOGOUT */
+
+    function confirmLogout() {
+
+        document.getElementById("logoutPopup").style.display = "flex";
+
+    }
+
+    function logoutYes() {
+
+        sessionStorage.removeItem("role");
+
+        localStorage.removeItem("username");
+        localStorage.removeItem("role");
+        localStorage.removeItem("employeeId");
+
+        window.location.replace("login.html");
+
+    }
+
+    function logoutNo() {
+
+        document.getElementById("logoutPopup").style.display = "none";
+
+    }
+
+</script>
+</body>
+
+</html>

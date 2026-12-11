@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View My PF</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+        .top-bar {
+            height: 60px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            color: white;
+        }
+
+        .company-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #c62828;
+        }
+        .container {
+            width: 90%;
+            max-width: 550px;
+            margin: 45px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            text-align: center;
+            color: #1e3c72;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+        .month-input {
+            cursor: pointer;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 45px;
+        }
+
+        .eye-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .view-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #1e3c72;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #16315d;
+        }
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        .logout-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logout-box {
+            background: white;
+            width: 350px;
+            max-width: 90%;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .logout-box h3 {
+            color: #1e3c72;
+            margin-top: 0;
+        }
+
+        .popup-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .yes-btn,
+        .no-btn {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #e53935;
+            color: white;
+        }
+
+        .no-btn {
+            background: #ddd;
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+
+            .company-name {
+                font-size: 17px;
+            }
+
+            .top-bar {
+                padding: 0 15px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="top-bar">
+
+        <div class="company-name">
+            SB Enterprises Private LTD
+        </div>
+
+        <button class="logout-btn" onclick="confirmLogout()">
+            Logout
+        </button>
+
+    </div>
+    <div class="container">
+
+        <div class="header">
+
+            <h1>Employee Management System</h1>
+
+            <p>Employee PF Management</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>View My PF</h2>
+            <div class="form-group">
+
+                <label>
+                    Employee ID
+                </label>
+
+                <input
+                    type="text"
+                    id="employeeIdInput"
+                    placeholder="Enter Employee ID"
+                >
+
+            </div>
+            <div class="form-group">
+
+                <label>
+                    Select Month
+                </label>
+
+                <input
+                    type="month"
+                    id="monthInput"
+                    class="month-input"
+                >
+
+            </div>
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="Enter Password"
+                    >
+
+                    <button
+                        type="button"
+                        class="eye-btn"
+                        onclick="togglePassword()">
+                        👁
+                    </button>
+
+                </div>
+
+            </div>
+            <button
+                class="view-btn"
+                onclick="verifyPF()">
+
+                View PF
+
+            </button>
+
+
+            <div id="message"></div>
+
+        </div>
+
+    </div>
+    <div
+        class="logout-popup"
+        id="logoutPopup">
+
+        <div class="logout-box">
+
+            <h3>
+                Logout Confirmation
+            </h3>
+
+            <p>
+                Are you sure you want to logout?
+            </p>
+
+            <div class="popup-buttons">
+
+                <button
+                    class="yes-btn"
+                    onclick="logoutYes()">
+
+                    Yes
+
+                </button>
+
+                <button
+                    class="no-btn"
+                    onclick="logoutNo()">
+
+                    No
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        window.onload = function () {
+
+            const today = new Date();
+
+            const year = today.getFullYear();
+
+            const month =
+                String(today.getMonth() + 1)
+                    .padStart(2, "0");
+
+            document.getElementById("monthInput").value =
+                year + "-" + month;
+        };
+
+
+        function togglePassword() {
+
+            const passwordInput =
+                document.getElementById("passwordInput");
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+            } else {
+
+                passwordInput.type = "password";
+            }
+        }
+
+
+        function verifyPF() {
+
+            const employeeId =
+                document
+                    .getElementById("employeeIdInput")
+                    .value
+                    .trim();
+
+            const password =
+                document
+                    .getElementById("passwordInput")
+                    .value;
+
+            const month =
+                document
+                    .getElementById("monthInput")
+                    .value;
+
+            const message =
+                document.getElementById("message");
+
+            message.textContent = "";
+
+            if (!employeeId || !password || !month) {
+
+                message.textContent =
+                    "Please enter Employee ID, Month and Password.";
+
+                return;
+            }
+            fetch("http://localhost:8080/pf/verify", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    employeeId: employeeId,
+
+                    password: password,
+
+                    month: month
+
+                })
+
+            })
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error("Server error");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                console.log("PF Response:", data);
+
+
+                if (data.success === true) {
+                    sessionStorage.setItem(
+                        "pfEmployeeId",
+                        data.employeeId
+                    );
+
+                    sessionStorage.setItem(
+                        "pfEmployeeName",
+                        data.employeeName
+                    );
+
+                    sessionStorage.setItem(
+                        "pfMonth",
+                        month
+                    );
+                    sessionStorage.setItem(
+                        "pfDailySalary",
+                        data.dailySalary
+                    );
+                    sessionStorage.setItem(
+                        "pfPresentDays",
+                        data.presentDays
+                    );
+                    sessionStorage.setItem(
+                        "pfNetSalary",
+                        data.netSalary
+                    );
+                    sessionStorage.setItem(
+                        "pfAmount",
+                        data.pfAmount
+                    );
+                    window.location.href =
+                        "pf-details.html";
+
+                } else {
+
+                    message.textContent =
+                        data.message ||
+                        "Unable to load PF details.";
+
+                }
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "PF Error:",
+                    error
+                );
+
+                message.textContent =
+                    "Unable to connect to server.";
+
+            });
+
+        }
+        function confirmLogout() {
+
+            document
+                .getElementById("logoutPopup")
+                .style.display = "flex";
+
+        }
+
+
+        function logoutYes() {
+
+            localStorage.clear();
+
+            sessionStorage.clear();
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        function logoutNo() {
+
+            document
+                .getElementById("logoutPopup")
+                .style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

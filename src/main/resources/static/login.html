@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System - Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(31, 78, 121, 0.15), transparent 30%),
+                radial-gradient(circle at 85% 80%, rgba(0, 143, 143, 0.15), transparent 30%),
+                linear-gradient(135deg, #eef4f8, #dceaf3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(31, 78, 121, 0.08);
+            top: -100px;
+            left: -100px;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            background: rgba(0, 143, 143, 0.08);
+            bottom: -130px;
+            right: -120px;
+            z-index: 0;
+        }
+
+        .login-card {
+            width: 500px;
+            max-width: 92%;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 35px 38px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .company-name {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1f4e79;
+            margin-bottom: 5px;
+        }
+
+        .company-subtitle {
+            font-size: 21px;
+            font-weight: bold;
+            color: #1f4e79;
+            margin-bottom: 12px;
+        }
+
+        .company-line {
+            width: 80px;
+            height: 4px;
+            background: #008f8f;
+            margin: 0 auto 22px;
+            border-radius: 5px;
+        }
+
+        .login-title {
+            font-size: 30px;
+            color: #1f4e79;
+            margin: 5px 0 5px;
+        }
+
+        .login-subtitle {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 7px;
+            margin-top: 15px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #c7d5df;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+            transition: 0.3s;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #1f4e79;
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.10);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 45px;
+        }
+
+        .eye {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 19px;
+            color: #555;
+        }
+
+        .login-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1f4e79, #1769aa);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(31, 78, 121, 0.25);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .register-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .register-text {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #008f8f;
+            border-radius: 8px;
+            background: white;
+            color: #008f8f;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #008f8f;
+            color: white;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .forgot-password a {
+            color: #1f4e79;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            .company-name {
+                font-size: 25px;
+            }
+
+            .company-subtitle {
+                font-size: 18px;
+            }
+
+            .login-title {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="company-name">
+            🏢 SB Enterprises
+        </div>
+
+        <div class="company-subtitle">
+            Private LTD
+        </div>
+
+        <div class="company-line"></div>
+
+        <h1 class="login-title">Login</h1>
+
+        <p class="login-subtitle">Access your account</p>
+
+        <label for="role">Login As</label>
+
+        <select id="role">
+            <option value="">Select Role</option>
+            <option value="EMPLOYEE">Employee</option>
+            <option value="MANAGER">Manager</option>
+        </select>
+
+        <label for="username">Username / Email</label>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter username or email"
+            autocomplete="username"
+        >
+
+        <label for="password">Password</label>
+
+        <div class="password-box">
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+            >
+
+            <span class="eye" onclick="togglePassword()" id="eyeIcon">👁️</span>
+        </div>
+
+        <div class="forgot-password">
+            <a href="forgot-password.html">Forgot Password?</a>
+        </div>
+
+        <button class="login-btn" id="loginButton" onclick="login()">
+            Login
+        </button>
+
+        <div id="message"></div>
+
+        <div class="register-section">
+            <div class="register-text">New Employee?</div>
+
+            <button class="register-btn" onclick="goToRegister()">
+                New Employee Register Here
+            </button>
+        </div>
+    </div>
+
+    
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const eye = document.getElementById("eyeIcon");
+
+        if (password.type === "password") {
+            password.type = "text";
+            eye.textContent = "🙈";
+        } else {
+            password.type = "password";
+            eye.textContent = "👁️";
+        }
+    }
+
+    async function login() {
+        const role = document.getElementById("role").value;
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
+
+        message.textContent = "";
+        message.className = "";
+
+        if (!role) {
+            message.textContent = "Please select your role.";
+            message.classList.add("error");
+            return;
+        }
+
+        if (!username) {
+            message.textContent = "Please enter username.";
+            message.classList.add("error");
+            return;
+        }
+
+        if (!password) {
+            message.textContent = "Please enter password.";
+            message.classList.add("error");
+            return;
+        }
+
+        sessionStorage.clear();
+
+        loginButton.disabled = true;
+        loginButton.textContent = "Checking...";
+
+        try {
+            const response = await fetch("http://localhost:8080/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password,
+                    role: role
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.success !== true) {
+                throw new Error(
+                    data.message || "Invalid username or password."
+                );
+            }
+
+            const actualRole = String(data.role || "").toUpperCase();
+
+            if (actualRole !== role) {
+                throw new Error(
+                    "Selected role does not match your account role."
+                );
+            }
+
+            if (actualRole !== "MANAGER" && actualRole !== "EMPLOYEE") {
+                throw new Error("Invalid account role.");
+            }
+
+            if (actualRole === "EMPLOYEE" && !data.employeeType) {
+                throw new Error("Employee account type is missing.");
+            }
+
+            localStorage.removeItem("employeeId");
+            sessionStorage.removeItem("employeeId");
+
+            localStorage.setItem("username", username);
+            localStorage.setItem("role", actualRole);
+
+            sessionStorage.setItem("username", username);
+            sessionStorage.setItem("role", actualRole);
+
+            // Store employee ID
+            if (data.employeeId) {
+                localStorage.setItem("employeeId", data.employeeId);
+                sessionStorage.setItem("employeeId", data.employeeId);
+            }
+
+            message.textContent = "Login successful!";
+            message.classList.add("success");
+
+            if (actualRole === "MANAGER") {
+                window.location.replace("Managerlogin.html");
+                return;
+            }
+
+            if (actualRole === "EMPLOYEE") {
+                if (String(data.employeeType).toUpperCase() === "NEW") {
+                    window.location.replace("employee.html");
+                } else {
+                    window.location.replace("employeelogin.html");
+                }
+            }
+
+        } catch (error) {
+
+            sessionStorage.clear();
+
+            localStorage.removeItem("employeeId");
+            localStorage.removeItem("role");
+            localStorage.removeItem("username");
+
+            message.textContent =
+                error.message || "Unable to login. Please try again.";
+
+            message.className = "error";
+
+        } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "Login";
+        }
+    }
+
+    function goToRegister() {
+        window.location.href = "newemployee-register.html";
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            login();
+        }
+    });
+</script>
+
+</body>
+</html>

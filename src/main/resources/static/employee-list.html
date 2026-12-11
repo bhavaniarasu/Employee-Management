@@ -1,0 +1,1144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Employees</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .top-bar {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px 20px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #172554;
+            text-align: center;
+        }
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        button:hover {
+            opacity: 0.88;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .logout-btn {
+            position: absolute;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1450px;
+            margin: 30px auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 5px 0 8px;
+            color: #4b0082;
+            font-size: 32px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 17px;
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: #4b5563;
+            color: white;
+        }
+
+        .refresh-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        #statusMessage {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        .section-heading {
+            margin: 30px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            color: #4b0082;
+            font-size: 25px;
+        }
+
+        .employee-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .employee-card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            border-top: 4px solid #4b0082;
+            min-width: 0;
+        }
+
+        .employee-card.removed-card {
+            border-top-color: #dc2626;
+        }
+
+        .employee-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .employee-photo {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e5e7eb;
+            flex-shrink: 0;
+            background: #f3f4f6;
+        }
+
+        .employee-card h2 {
+            margin: 0;
+            font-size: 23px;
+            color: #172554;
+            overflow-wrap: anywhere;
+        }
+
+        .employee-card p {
+            margin: 13px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .employee-card strong {
+            color: #111827;
+        }
+
+        .employee-type,
+        .employee-status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: #f3f4f6;
+            font-weight: bold;
+        }
+
+        .employee-status {
+            overflow-wrap: anywhere;
+        }
+
+        .employee-actions {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .view-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .old-btn {
+            background: #15803d;
+            color: white;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .full-details {
+            display: none;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #d1d5db;
+        }
+
+        .full-details h3 {
+            margin: 18px 0 12px;
+            color: #4b0082;
+            font-size: 17px;
+        }
+
+        .detail-row {
+            margin: 10px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-label {
+            display: block;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #111827;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin: 35px 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 15px;
+        }
+
+        .popup-box {
+            width: 350px;
+            max-width: 100%;
+            padding: 28px 22px;
+            border-radius: 12px;
+            background: white;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        .popup-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .yes-btn {
+            background: #dc2626;
+            color: white;
+            min-width: 85px;
+        }
+
+        .no-btn {
+            background: #6b7280;
+            color: white;
+            min-width: 85px;
+        }
+
+        @media (max-width: 1050px) {
+            .employee-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .employee-list {
+                grid-template-columns: 1fr;
+            }
+
+            .company-name {
+                font-size: 19px;
+                padding-right: 65px;
+            }
+
+            .logout-btn {
+                right: 8px;
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .employee-card {
+                padding: 20px;
+            }
+
+            .section-heading {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="company-name">SB Enterprises Private LTD</div>
+
+        <button type="button"
+                class="logout-btn"
+                onclick="showLogoutPopup()">
+            Logout
+        </button>
+    </div>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h1>All Employees</h1>
+            <p>View employee details and employee type</p>
+        </div>
+
+        <div class="page-actions">
+            <button type="button"
+                    class="back-btn"
+                    onclick="goBack()">
+                Back
+            </button>
+
+            <button type="button"
+                    class="refresh-btn"
+                    onclick="loadEmployees()">
+                Refresh
+            </button>
+        </div>
+
+        <div id="statusMessage">Loading employees...</div>
+
+        <h2 class="section-heading">Active Employees</h2>
+        <div id="activeEmployeeList" class="employee-list">
+            <div class="empty-message">Loading employees...</div>
+        </div>
+
+        <h2 class="section-heading">Removed Employees</h2>
+        <div id="removedEmployeeList" class="employee-list">
+            <div class="empty-message">Loading employees...</div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Employee Management System © 2026
+    </div>
+
+    <div id="logoutOverlay" class="popup-overlay">
+        <div class="popup-box">
+            <h2>Logout</h2>
+            <p>Are you sure you want to logout?</p>
+
+            <div class="popup-buttons">
+                <button type="button"
+                        class="yes-btn"
+                        onclick="confirmLogout()">
+                    Yes
+                </button>
+
+                <button type="button"
+                        class="no-btn"
+                        onclick="closeLogoutPopup()">
+                    No
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:8080";
+
+        let employees = [];
+
+        function getEmployeeObject(record) {
+            return record &&
+                   record.employee &&
+                   typeof record.employee === "object"
+                ? record.employee
+                : (record || {});
+        }
+
+        function getValue(object, keys) {
+            if (!object || typeof object !== "object") {
+                return "-";
+            }
+
+            for (const key of keys) {
+                const value = object[key];
+
+                if (value !== undefined &&
+                    value !== null &&
+                    value !== "") {
+
+                    if (Array.isArray(value)) {
+                        return value.join(", ");
+                    }
+
+                    if (typeof value === "object") {
+                        return JSON.stringify(value);
+                    }
+
+                    return String(value);
+                }
+            }
+
+            return "-";
+        }
+
+        function getEmployeeId(record) {
+            return getValue(getEmployeeObject(record), [
+                "employeeId",
+                "empId",
+                "employeeCode",
+                "id"
+            ]);
+        }
+
+        function getEmployeeName(record) {
+            const employee = getEmployeeObject(record);
+
+            const firstName = getValue(employee, [
+                "firstName", "firstname", "first_name"
+            ]);
+
+            const lastName = getValue(employee, [
+                "lastName", "lastname", "last_name"
+            ]);
+
+            if (firstName !== "-" || lastName !== "-") {
+                return [firstName, lastName]
+                    .filter(value => value !== "-")
+                    .join(" ");
+            }
+
+            return getValue(employee, [
+                "fullName", "employeeName", "name"
+            ]);
+        }
+
+        function getUserId(record) {
+            return getValue(record, ["userId", "user_id"]);
+        }
+
+        function getUsername(record) {
+            const username = getValue(record, [
+                "username", "loginUsername", "userName"
+            ]);
+
+            return username !== "-"
+                ? username
+                : getValue(getEmployeeObject(record), [
+                    "username", "loginUsername", "userName"
+                ]);
+        }
+
+        function getEmail(record) {
+            return getValue(getEmployeeObject(record), [
+                "email", "emailAddress"
+            ]);
+        }
+
+        function getMobile(record) {
+            return getValue(getEmployeeObject(record), [
+                "mobile", "anotherMobile", "phone",
+                "phoneNumber", "contact", "contactNumber"
+            ]);
+        }
+
+        function getEmployeeType(record) {
+            const recordType = getValue(record, [
+                "userEmployeeType"
+            ]);
+
+            const employeeType = getValue(
+                getEmployeeObject(record),
+                ["employeeType", "employmentType", "type"]
+            );
+
+            const type = employeeType !== "-"
+                ? employeeType
+                : recordType;
+
+            return type.toUpperCase();
+        }
+
+        function getEmployeeStatus(record) {
+            return getValue(getEmployeeObject(record), [
+                "status", "approvalStatus", "employeeStatus"
+            ]).toUpperCase();
+        }
+
+        function getPhotoSource(record) {
+            const employee = getEmployeeObject(record);
+
+            const photo = getValue(employee, [
+                "photo", "photoUrl", "profilePhoto",
+                "profileImage", "imageUrl", "image"
+            ]);
+
+            const employeeId = getEmployeeId(record);
+
+            if (employeeId !== "-") {
+                return API_URL +
+                    "/employee-documents/photo/" +
+                    encodeURIComponent(employeeId);
+            }
+
+            if (photo === "-") {
+                return "";
+            }
+
+            if (photo.startsWith("data:image/") ||
+                photo.startsWith("https://") ||
+                photo.startsWith("http://")) {
+                return photo;
+            }
+
+            return API_URL + "/" + photo.replace(/^\/+/, "");
+        }
+
+        function showLogoutPopup() {
+            document.getElementById("logoutOverlay").style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLogoutPopup() {
+            document.getElementById("logoutOverlay").style.display = "none";
+            document.body.style.overflow = "";
+        }
+
+        function confirmLogout() {
+            localStorage.removeItem("username");
+            sessionStorage.removeItem("username");
+            sessionStorage.removeItem("managerLoggedOut");
+
+            window.location.replace("login.html");
+        }
+
+        function goBack() {
+            if (document.referrer) {
+                try {
+                    if (new URL(document.referrer).origin === window.location.origin) {
+                        window.history.back();
+                        return;
+                    }
+                } catch (error) {
+                    console.warn("Unable to read previous page.", error);
+                }
+            }
+
+            window.location.href = "Managerlogin.html";
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeLogoutPopup();
+            }
+        });
+
+        document.getElementById("logoutOverlay").addEventListener(
+            "click",
+            function(event) {
+                if (event.target === this) {
+                    closeLogoutPopup();
+                }
+            }
+        );
+
+        async function loadEmployees() {
+            const statusMessage =
+                document.getElementById("statusMessage");
+
+            const activeEmployeeList =
+                document.getElementById("activeEmployeeList");
+
+            const removedEmployeeList =
+                document.getElementById("removedEmployeeList");
+
+            statusMessage.textContent = "Loading employees...";
+            statusMessage.className = "";
+
+            activeEmployeeList.innerHTML =
+                '<div class="empty-message">Loading employees...</div>';
+
+            removedEmployeeList.innerHTML =
+                '<div class="empty-message">Loading employees...</div>';
+
+            try {
+                const response = await fetch(
+                    API_URL + "/employees/manager/all"
+                );
+
+                if (!response.ok) {
+                    throw new Error("HTTP error: " + response.status);
+                }
+
+                const result = await response.json();
+
+                console.log("Employee API response:", result);
+
+                if (Array.isArray(result)) {
+                    employees = result;
+                } else if (result && Array.isArray(result.employees)) {
+                    employees = result.employees;
+                } else if (result && Array.isArray(result.data)) {
+                    employees = result.data;
+                } else if (result && Array.isArray(result.content)) {
+                    employees = result.content;
+                } else {
+                    throw new Error(
+                        "Employee array was not found in the API response."
+                    );
+                }
+
+                renderEmployees();
+
+                statusMessage.textContent =
+                    "Total employees: " + employees.length;
+
+                statusMessage.className = "success";
+
+            } catch (error) {
+                console.error("Employee loading error:", error);
+
+                statusMessage.textContent =
+                    "Unable to load employees: " + error.message;
+
+                statusMessage.className = "error";
+
+                activeEmployeeList.innerHTML = "";
+                removedEmployeeList.innerHTML = "";
+
+                const activeMessage = document.createElement("div");
+                activeMessage.className = "empty-message";
+                activeMessage.textContent =
+                    "Unable to load employees. Check whether Spring Boot is running.";
+
+                const removedMessage = document.createElement("div");
+                removedMessage.className = "empty-message";
+                removedMessage.textContent =
+                    "Unable to load removed employees.";
+
+                activeEmployeeList.appendChild(activeMessage);
+                removedEmployeeList.appendChild(removedMessage);
+            }
+        }
+
+        function addDetail(container, label, value) {
+            const row = document.createElement("div");
+            row.className = "detail-row";
+
+            const labelElement = document.createElement("span");
+            labelElement.className = "detail-label";
+            labelElement.textContent = label;
+
+            const valueElement = document.createElement("div");
+            valueElement.className = "detail-value";
+
+            if (value === undefined || value === null || value === "") {
+                valueElement.textContent = "-";
+            } else if (typeof value === "object") {
+                valueElement.textContent = JSON.stringify(value, null, 2);
+            } else {
+                valueElement.textContent = String(value);
+            }
+
+            row.appendChild(labelElement);
+            row.appendChild(valueElement);
+            container.appendChild(row);
+        }
+
+        function renderFullDetails(record, container) {
+            const employee = getEmployeeObject(record);
+
+            container.innerHTML = "";
+
+            const fieldGroups = [
+                {
+                    title: "Personal Details",
+                    keys: [
+                        ["firstName", "First Name"],
+                        ["lastName", "Last Name"],
+                        ["dob", "Date of Birth"],
+                        ["age", "Age"],
+                        ["gender", "Gender"],
+                        ["nationality", "Nationality"],
+                        ["aadhaar", "Aadhaar Number"],
+                        ["pan", "PAN"],
+                        ["email", "Email"],
+                        ["mobile", "Mobile"],
+                        ["anotherMobile", "Alternative Mobile"],
+                        ["address", "Address"],
+                        ["city", "City"],
+                        ["pincode", "Pincode"]
+                    ]
+                },
+                {
+                    title: "Education & Experience",
+                    keys: [
+                        ["education", "Education"],
+                        ["skills", "Skills"],
+                        ["employmentType", "Employment Type"],
+                        ["experienceYears", "Experience Years"],
+                        ["experienceDocument", "Experience Document"]
+                    ]
+                },
+                {
+                    title: "Employment Details",
+                    keys: [
+                        ["employeeId", "Employee ID"],
+                        ["employeeType", "Employee Type"],
+                        ["department", "Department"],
+                        ["basicSalary", "Basic Salary"],
+                        ["dailySalary", "Daily Salary"],
+                        ["bonus", "Bonus"],
+                        ["pfAmount", "PF Amount"],
+                        ["netSalary", "Net Salary"],
+                        ["completedMonths", "Completed Months"],
+                        ["status", "Status"],
+                        ["leavingDate", "Leaving Date"],
+                        ["leavingReason", "Leaving Reason"],
+                        ["resigned", "Resigned"]
+                    ]
+                },
+                {
+                    title: "Bank Details",
+                    keys: [
+                        ["accountHolder", "Account Holder"],
+                        ["accountNumber", "Account Number"],
+                        ["bankName", "Bank Name"],
+                        ["ifsc", "IFSC Code"]
+                    ]
+                },
+                {
+                    title: "Documents",
+                    keys: [
+                        ["photo", "Photo reference"],
+                        ["signature", "Signature reference"],
+                        ["aadhaarDocument", "Aadhaar Document"],
+                        ["educationDocument", "Education Document"],
+                        ["bankDocument", "Bank Document"],
+                        ["otherDocument", "Other Document"],
+                        ["passbook", "Passbook"]
+                    ]
+                }
+            ];
+
+            const displayedKeys = new Set();
+
+            fieldGroups.forEach(function(group) {
+                const heading = document.createElement("h3");
+                heading.textContent = group.title;
+                container.appendChild(heading);
+
+                group.keys.forEach(function(field) {
+                    const key = field[0];
+                    const label = field[1];
+
+                    if (Object.prototype.hasOwnProperty.call(employee, key)) {
+                        addDetail(container, label, employee[key]);
+                        displayedKeys.add(key);
+                    }
+                });
+            });
+
+            Object.entries(employee).forEach(function([key, value]) {
+                if (!displayedKeys.has(key)) {
+                    addDetail(container, key, value);
+                }
+            });
+
+            const accountHeading = document.createElement("h3");
+            accountHeading.textContent = "Account Details";
+            container.appendChild(accountHeading);
+
+            addDetail(container, "User ID", getUserId(record));
+            addDetail(container, "Login Username", getUsername(record));
+            addDetail(container, "User Role", getValue(record, ["userRole"]));
+            addDetail(
+                container,
+                "User Employee Type",
+                getValue(record, ["userEmployeeType"])
+            );
+        }
+
+        // ACTIVE AND REMOVED EMPLOYEES ARE RENDERED SEPARATELY.
+        function renderEmployees() {
+            const activeEmployeeList =
+                document.getElementById("activeEmployeeList");
+
+            const removedEmployeeList =
+                document.getElementById("removedEmployeeList");
+
+            activeEmployeeList.innerHTML = "";
+            removedEmployeeList.innerHTML = "";
+
+            const activeEmployees = employees.filter(function(record) {
+                return getEmployeeStatus(record) !== "REMOVED";
+            });
+
+            const removedEmployees = employees.filter(function(record) {
+                return getEmployeeStatus(record) === "REMOVED";
+            });
+
+            if (activeEmployees.length === 0) {
+                const message = document.createElement("div");
+                message.className = "empty-message";
+                message.textContent = "No active employees found.";
+                activeEmployeeList.appendChild(message);
+            }
+
+            if (removedEmployees.length === 0) {
+                const message = document.createElement("div");
+                message.className = "empty-message";
+                message.textContent = "No removed employees found.";
+                removedEmployeeList.appendChild(message);
+            }
+
+            activeEmployees.forEach(function(record) {
+                renderEmployeeCard(record, activeEmployeeList);
+            });
+
+            removedEmployees.forEach(function(record) {
+                renderEmployeeCard(record, removedEmployeeList);
+            });
+        }
+
+        // EXISTING EMPLOYEE CARD DESIGN AND BUTTONS.
+        function renderEmployeeCard(record, employeeList) {
+            const employee = getEmployeeObject(record);
+
+            const employeeId = getEmployeeId(record);
+            const employeeName = getEmployeeName(record);
+            const userId = getUserId(record);
+            const username = getUsername(record);
+            const email = getEmail(record);
+            const mobile = getMobile(record);
+            const type = getEmployeeType(record);
+            const status = getEmployeeStatus(record);
+
+            const card = document.createElement("div");
+            card.className = "employee-card";
+
+            if (status === "REMOVED") {
+                card.classList.add("removed-card");
+            }
+
+            const header = document.createElement("div");
+            header.className = "employee-header";
+
+            const photo = document.createElement("img");
+            photo.className = "employee-photo";
+            photo.alt = employeeName + " profile photo";
+
+            const fallbackPhoto =
+                "data:image/svg+xml;charset=UTF-8," +
+                encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#f3f4f6"/><circle cx="50" cy="35" r="19" fill="#9ca3af"/><path d="M15 92c2-23 16-36 35-36s33 13 35 36" fill="#9ca3af"/></svg>'
+                );
+
+            photo.src = fallbackPhoto;
+
+            const photoSource = getPhotoSource(record);
+
+            if (photoSource) {
+                photo.src = photoSource;
+            }
+
+            photo.onerror = function() {
+                this.onerror = null;
+                this.src = fallbackPhoto;
+            };
+
+            const nameHeading = document.createElement("h2");
+            nameHeading.textContent = employeeName;
+
+            header.appendChild(photo);
+            header.appendChild(nameHeading);
+            card.appendChild(header);
+
+            function addCardField(label, value, className = "") {
+                const paragraph = document.createElement("p");
+
+                const strong = document.createElement("strong");
+                strong.textContent = label + ": ";
+                paragraph.appendChild(strong);
+
+                if (className) {
+                    const span = document.createElement("span");
+                    span.className = className;
+                    span.textContent = value;
+                    paragraph.appendChild(span);
+                } else {
+                    paragraph.appendChild(
+                        document.createTextNode(String(value))
+                    );
+                }
+
+                card.appendChild(paragraph);
+            }
+
+            addCardField("Employee ID", employeeId);
+            addCardField("User ID", userId);
+            addCardField("Login Username", username);
+            addCardField("Email", email);
+            addCardField("Mobile", mobile);
+            addCardField("Employee Type", type, "employee-type");
+            addCardField("Status", status, "employee-status");
+
+            const actions = document.createElement("div");
+            actions.className = "employee-actions";
+
+            const viewButton = document.createElement("button");
+            viewButton.type = "button";
+            viewButton.className = "view-btn";
+            viewButton.textContent = "View Full Details";
+
+            const details = document.createElement("div");
+            details.className = "full-details";
+
+            viewButton.addEventListener("click", function() {
+                const visible = details.style.display === "block";
+
+                if (visible) {
+                    details.style.display = "none";
+                    viewButton.textContent = "View Full Details";
+                } else {
+                    renderFullDetails(record, details);
+                    details.style.display = "block";
+                    viewButton.textContent = "Hide Full Details";
+                }
+            });
+
+            actions.appendChild(viewButton);
+
+            // CHANGE TO OLD BUTTON.
+            const oldButton = document.createElement("button");
+            oldButton.type = "button";
+            oldButton.className = "old-btn";
+
+            if (type === "OLD") {
+                oldButton.textContent = "Already OLD";
+                oldButton.disabled = true;
+            } else {
+                oldButton.textContent = "Change to OLD";
+
+                oldButton.addEventListener("click", function() {
+                    changeToOld(employeeId, oldButton);
+                });
+            }
+
+            actions.appendChild(oldButton);
+
+            // REMOVED EMPLOYEES DO NOT SHOW THE REMOVE BUTTON AGAIN.
+            if (status !== "REMOVED") {
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.className = "remove-btn";
+                removeButton.textContent = "Remove Employee";
+
+                removeButton.addEventListener("click", function() {
+                    removeEmployee(employeeId);
+                });
+
+                actions.appendChild(removeButton);
+            }
+
+            card.appendChild(actions);
+            card.appendChild(details);
+
+            employeeList.appendChild(card);
+        }
+
+        // CHANGE EMPLOYEE TYPE TO OLD.
+        async function changeToOld(employeeId, button) {
+            if (!employeeId || employeeId === "-") {
+                alert("Employee ID not found.");
+                return;
+            }
+
+            const confirmed = confirm(
+                "Are you sure you want to change this employee to OLD?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            const originalText = button.textContent;
+            button.disabled = true;
+            button.textContent = "Updating...";
+
+            try {
+                const response = await fetch(
+                    API_URL + "/employees/change-to-old/" +
+                    encodeURIComponent(employeeId),
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+
+                    throw new Error(
+                        errorText || "HTTP error: " + response.status
+                    );
+                }
+
+                alert("Employee type changed to OLD successfully.");
+
+                await loadEmployees();
+
+            } catch (error) {
+                console.error("Change to OLD error:", error);
+
+                alert(
+                    "Unable to change employee type to OLD.\n" +
+                    error.message
+                );
+
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        }
+
+        // REMOVE EMPLOYEE.
+        async function removeEmployee(employeeId) {
+            if (!employeeId || employeeId === "-") {
+                alert("Employee ID not found.");
+                return;
+            }
+
+            const reason = prompt(
+                "Enter the reason for removing this employee:"
+            );
+
+            if (reason === null) {
+                return;
+            }
+
+            if (!reason.trim()) {
+                alert("Please enter a reason.");
+                return;
+            }
+
+            if (!confirm("Are you sure you want to remove this employee?")) {
+                return;
+            }
+
+            const removedBy =
+                localStorage.getItem("username") ||
+                sessionStorage.getItem("username") ||
+                "Manager";
+
+            try {
+                const params = new URLSearchParams({
+                    reason: reason.trim(),
+                    removedBy: removedBy
+                });
+
+                const response = await fetch(
+                    API_URL + "/employees/manager/remove/" +
+                    encodeURIComponent(employeeId) +
+                    "?" + params.toString(),
+                    { method: "PUT" }
+                );
+
+                if (!response.ok) {
+                    const message = await response.text();
+
+                    throw new Error(
+                        message || "HTTP error: " + response.status
+                    );
+                }
+
+                alert("Employee removed successfully.");
+                await loadEmployees();
+
+            } catch (error) {
+                console.error("Remove employee error:", error);
+
+                alert(
+                    "Unable to remove employee.\n" + error.message
+                );
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadEmployees);
+    </script>
+
+</body>
+</html>

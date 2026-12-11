@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Salary</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+        .top-bar {
+            height: 65px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .logout-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #e53935;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #c62828;
+        }
+        .header {
+            background: linear-gradient(
+                135deg,
+                #11998e,
+                #38ef7d
+            );
+
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .header p {
+            margin-top: 10px;
+            font-size: 17px;
+        }
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .view-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #11998e;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #087f73;
+        }
+        .message {
+            display: none;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .salary-box {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8fffb;
+            border-radius: 15px;
+            border: 1px solid #cdebd8;
+        }
+
+        .salary-title {
+            text-align: center;
+            color: #11998e;
+            margin-bottom: 20px;
+        }
+
+        .salary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 13px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .salary-label {
+            font-weight: bold;
+        }
+
+        .salary-value {
+            text-align: right;
+        }
+
+        .net-row {
+            margin-top: 10px;
+            padding: 16px;
+            background: #e8f8ef;
+            border-radius: 8px;
+            color: #16833d;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .bill-section {
+            display: none;
+            margin-top: 30px;
+            padding: 28px;
+            background: white;
+            border: 2px solid #1e3c72;
+            border-radius: 15px;
+        }
+
+        .bill-title {
+            text-align: center;
+            color: #1e3c72;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .bill-company {
+            text-align: center;
+            color: #555;
+            font-size: 18px;
+            margin-top: 8px;
+            margin-bottom: 25px;
+        }
+
+        .approved-badge {
+            width: fit-content;
+            margin: 0 auto 20px;
+            padding: 9px 18px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .bill-row span:first-child {
+            font-weight: bold;
+        }
+
+        .bill-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding: 16px;
+            background: #e8f8ef;
+            border-radius: 8px;
+            color: #16833d;
+            font-size: 21px;
+            font-weight: bold;
+        }
+        .cash-credit {
+            margin-top: 22px;
+            padding: 18px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+        .download-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            background: #2575fc;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #1e5fd0;
+        }
+        .back-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            background: #1e3c72;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .logout-popup {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.55);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .logout-box {
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .logout-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .logout-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #e53935;
+            color: white;
+        }
+
+        .no-btn {
+            background: #777;
+            color: white;
+        }
+        @media (max-width: 650px) {
+
+            .company-name {
+                font-size: 20px;
+            }
+
+            .container {
+                width: 94%;
+                padding: 20px;
+            }
+
+            .salary-row,
+            .bill-row {
+                font-size: 14px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="top-bar">
+
+    <div class="company-name">
+        SB Enterprises Private LTD
+    </div>
+
+    <button
+        class="logout-btn"
+        onclick="openLogout()">
+
+        Logout
+
+    </button>
+
+</div>
+<div class="header">
+
+    <h1>
+        My Salary
+    </h1>
+
+    <p>
+        Monthly Salary & Salary Bill
+    </p>
+
+</div>
+<div class="container">
+    <label>
+        Employee ID
+    </label>
+
+    <input
+        type="text"
+        id="employeeId"
+        placeholder="Example: EMP0001">
+    <label>
+        Select Month & Year
+    </label>
+
+    <input
+        type="month"
+        id="month">
+    <button
+        class="view-btn"
+        onclick="viewSalary()">
+
+        View Salary
+
+    </button>
+    <div
+        id="errorMessage"
+        class="message error">
+    </div>
+    <div
+        id="successMessage"
+        class="message success">
+    </div>
+    <div
+        id="salaryBox"
+        class="salary-box">
+
+
+        <h2 class="salary-title">
+            💰 Salary Details
+        </h2>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Employee ID
+            </span>
+
+            <span
+                class="salary-value"
+                id="employeeIdDisplay">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Employee Name
+            </span>
+
+            <span
+                class="salary-value"
+                id="employeeName">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Daily Salary
+            </span>
+
+            <span
+                class="salary-value"
+                id="dailySalary">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Working Days
+            </span>
+
+            <span
+                class="salary-value"
+                id="workingDays">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Present Days
+            </span>
+
+            <span
+                class="salary-value"
+                id="presentDays">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Absent Days
+            </span>
+
+            <span
+                class="salary-value"
+                id="absentDays">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Leave Days
+            </span>
+
+            <span
+                class="salary-value"
+                id="leaveDays">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Attendance Based Salary
+            </span>
+
+            <span
+                class="salary-value"
+                id="attendanceBasedSalary">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Attendance Salary
+            </span>
+
+            <span
+                class="salary-value"
+                id="attendanceSalary">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                Bonus
+            </span>
+
+            <span
+                class="salary-value"
+                id="bonus">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row">
+
+            <span class="salary-label">
+                PF (12%)
+            </span>
+
+            <span
+                class="salary-value"
+                id="pf">
+                -
+            </span>
+
+        </div>
+
+
+        <div class="salary-row net-row">
+
+            <span>
+                Net Salary
+            </span>
+
+            <span id="netSalary">
+                -
+            </span>
+
+        </div>
+
+
+    </div>
+    <div
+        id="billSection"
+        class="bill-section">
+
+
+        <div class="bill-title">
+            🧾 Salary Bill
+        </div>
+
+
+        <div class="bill-company">
+            SB Enterprises Private LTD
+        </div>
+
+
+        <div class="approved-badge">
+            ✅ APPROVED BY MANAGER
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Employee ID
+            </span>
+
+            <strong id="billEmployeeId">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Employee Name
+            </span>
+
+            <strong id="billEmployeeName">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Salary Month
+            </span>
+
+            <strong id="billMonth">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Working Days
+            </span>
+
+            <strong id="billWorkingDays">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Present Days
+            </span>
+
+            <strong id="billPresentDays">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Attendance Based Salary
+            </span>
+
+            <strong id="billAttendanceBasedSalary">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Attendance Salary
+            </span>
+
+            <strong id="billAttendanceSalary">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                Bonus
+            </span>
+
+            <strong id="billBonus">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-row">
+
+            <span>
+                PF (12%)
+            </span>
+
+            <strong id="billPf">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="bill-total">
+
+            <span>
+                Net Salary
+            </span>
+
+            <span id="billNetSalary">
+                -
+            </span>
+
+        </div>
+        <div class="cash-credit">
+
+            💳 CASH CREDIT
+
+            <br>
+
+            Monthly salary approved by Manager.
+
+            <br>
+
+            Salary credited successfully.
+
+        </div>
+        <button
+            class="download-btn"
+            onclick="downloadSalaryBill()">
+
+            📥 Download Salary Bill PDF
+
+        </button>
+
+
+    </div>
+    <button
+        class="back-btn"
+        onclick="location.href='employeelogin.html'">
+
+        ← Back to Dashboard
+
+    </button>
+
+
+</div>
+<div
+    id="logoutPopup"
+    class="logout-popup">
+
+    <div class="logout-box">
+
+        <h2>
+            Logout
+        </h2>
+
+        <p>
+            Are you sure you want to logout?
+        </p>
+
+        <div class="logout-actions">
+
+            <button
+                class="yes-btn"
+                onclick="logoutYes()">
+
+                Yes
+
+            </button>
+
+            <button
+                class="no-btn"
+                onclick="logoutNo()">
+
+                No
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+let currentSalary = null;
+
+let currentMonth = null;
+window.onload = function () {
+    const storedEmployeeId =
+        sessionStorage.getItem("employeeId")
+        ||
+        localStorage.getItem("employeeId");
+
+
+    if (storedEmployeeId) {
+
+        document.getElementById(
+            "employeeId"
+        ).value =
+            storedEmployeeId;
+
+    }
+    const today =
+        new Date();
+
+    const year =
+        today.getFullYear();
+
+    const month =
+        String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+
+    document.getElementById(
+        "month"
+    ).value =
+        year + "-" + month;
+
+};
+async function viewSalary() {
+
+
+    const employeeId =
+        document.getElementById(
+            "employeeId"
+        ).value.trim();
+
+
+    const month =
+        document.getElementById(
+            "month"
+        ).value;
+
+
+    hideMessages();
+    document.getElementById(
+        "salaryBox"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "billSection"
+    ).style.display =
+        "none";
+
+
+    if (!employeeId) {
+
+        showError(
+            "Please enter Employee ID."
+        );
+
+        return;
+    }
+
+
+    if (!month) {
+
+        showError(
+            "Please select Salary Month."
+        );
+
+        return;
+    }
+
+
+    try {
+        const salaryResponse =
+            await fetch(
+                "http://localhost:8080/salary/"
+                + encodeURIComponent(
+                    employeeId
+                )
+                + "/"
+                + encodeURIComponent(
+                    month
+                )
+            );
+
+
+        if (!salaryResponse.ok) {
+
+            const errorText =
+                await salaryResponse.text();
+
+            throw new Error(
+                errorText ||
+                "Salary details not found."
+            );
+        }
+
+
+        const salary =
+            await salaryResponse.json();
+
+
+        if (!salary) {
+
+            throw new Error(
+                "Salary details not found."
+            );
+        }
+        currentSalary =
+            salary;
+
+        currentMonth =
+            month;
+        showSalary(
+            salary
+        );
+        const approvalResponse =
+            await fetch(
+                "http://localhost:8080/monthly-salary/"
+                + encodeURIComponent(
+                    employeeId
+                )
+                + "/"
+                + encodeURIComponent(
+                    month
+                )
+            );
+        if (
+            approvalResponse.status === 404 ||
+            approvalResponse.status === 403
+        ) {
+
+            document.getElementById(
+                "billSection"
+            ).style.display =
+                "none";
+
+
+            showSuccess(
+                "Salary details loaded. Salary Bill has not been approved by Manager yet."
+            );
+
+
+            return;
+        }
+        if (!approvalResponse.ok) {
+
+            document.getElementById(
+                "billSection"
+            ).style.display =
+                "none";
+
+
+            showSuccess(
+                "Salary details loaded."
+            );
+
+
+            return;
+        }
+        const approvedSalary =
+            await approvalResponse.json();
+        if (
+            approvedSalary.status
+            &&
+            approvedSalary.status
+                .toUpperCase()
+            === "APPROVED"
+        ) {
+
+
+            currentSalary =
+                approvedSalary;
+
+
+            createBill(
+                approvedSalary,
+                month
+            );
+
+
+            showSuccess(
+                "✅ Salary Bill has been approved by Manager."
+            );
+
+
+        } else {
+
+
+            document.getElementById(
+                "billSection"
+            ).style.display =
+                "none";
+
+
+            showSuccess(
+                "Salary details loaded. Salary Bill has not been approved by Manager yet."
+            );
+
+        }
+
+
+    }
+    catch (error) {
+
+
+        console.error(
+            "Salary Error:",
+            error
+        );
+        showError(
+            error.message
+            ||
+            "Unable to load salary."
+        );
+
+    }
+
+}
+function showSalary(
+    salary
+) {
+
+
+    document.getElementById(
+        "employeeIdDisplay"
+    ).innerText =
+        salary.employeeId
+        ||
+        "-";
+
+
+    document.getElementById(
+        "employeeName"
+    ).innerText =
+        salary.employeeName
+        ||
+        "-";
+
+
+    document.getElementById(
+        "dailySalary"
+    ).innerText =
+        formatMoney(
+            salary.dailySalary
+        );
+
+
+    document.getElementById(
+        "workingDays"
+    ).innerText =
+        salary.totalWorkingDays
+        ??
+        0;
+
+
+    document.getElementById(
+        "presentDays"
+    ).innerText =
+        salary.presentDays
+        ??
+        0;
+
+
+    document.getElementById(
+        "absentDays"
+    ).innerText =
+        salary.absentDays
+        ??
+        0;
+
+
+    document.getElementById(
+        "leaveDays"
+    ).innerText =
+        salary.leaveDays
+        ??
+        0;
+
+
+    document.getElementById(
+        "attendanceBasedSalary"
+    ).innerText =
+        formatMoney(
+            salary.attendanceBasedSalary
+        );
+
+
+    document.getElementById(
+        "attendanceSalary"
+    ).innerText =
+        formatMoney(
+            salary.attendanceSalary
+        );
+
+
+    document.getElementById(
+        "bonus"
+    ).innerText =
+        formatMoney(
+            salary.bonus
+        );
+
+
+    document.getElementById(
+        "pf"
+    ).innerText =
+        formatMoney(
+            salary.pf
+        );
+
+
+    document.getElementById(
+        "netSalary"
+    ).innerText =
+        formatMoney(
+            salary.netSalary
+        );
+    document.getElementById(
+        "salaryBox"
+    ).style.display =
+        "block";
+
+}
+function createBill(
+    salary,
+    month
+) {
+
+
+    document.getElementById(
+        "billEmployeeId"
+    ).innerText =
+        salary.employeeId
+        ||
+        "-";
+
+
+    document.getElementById(
+        "billEmployeeName"
+    ).innerText =
+        salary.employeeName
+        ||
+        "-";
+
+
+    document.getElementById(
+        "billMonth"
+    ).innerText =
+        formatMonth(
+            month
+        );
+
+
+    document.getElementById(
+        "billWorkingDays"
+    ).innerText =
+        salary.totalWorkingDays
+        ??
+        0;
+
+
+    document.getElementById(
+        "billPresentDays"
+    ).innerText =
+        salary.presentDays
+        ??
+        0;
+
+
+    document.getElementById(
+        "billAttendanceBasedSalary"
+    ).innerText =
+        formatMoney(
+            salary.attendanceBasedSalary
+        );
+
+
+    document.getElementById(
+        "billAttendanceSalary"
+    ).innerText =
+        formatMoney(
+            salary.attendanceSalary
+        );
+
+
+    document.getElementById(
+        "billBonus"
+    ).innerText =
+        formatMoney(
+            salary.bonus
+        );
+
+
+    document.getElementById(
+        "billPf"
+    ).innerText =
+        formatMoney(
+            salary.pf
+        );
+
+
+    document.getElementById(
+        "billNetSalary"
+    ).innerText =
+        formatMoney(
+            salary.netSalary
+        );
+
+
+    /*
+     * Show Bill
+     */
+
+    document.getElementById(
+        "billSection"
+    ).style.display =
+        "block";
+
+}
+function formatMoney(
+    value
+) {
+
+    const number =
+        Number(value);
+
+
+    if (
+        isNaN(number)
+    ) {
+
+        return "₹ 0.00";
+
+    }
+
+
+    return "₹ "
+        +
+        number.toLocaleString(
+            "en-IN",
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        );
+
+}
+function formatMonth(
+    month
+) {
+
+    if (!month) {
+
+        return "-";
+
+    }
+
+
+    const parts =
+        month.split("-");
+
+
+    if (
+        parts.length !== 2
+    ) {
+
+        return month;
+
+    }
+
+
+    const date =
+        new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1
+        );
+
+
+    return date.toLocaleString(
+        "en-US",
+        {
+            month: "long",
+            year: "numeric"
+        }
+    );
+
+}
+function downloadSalaryBill() {
+    if (
+        !currentSalary
+        ||
+        !currentMonth
+    ) {
+
+        alert(
+            "Salary Bill is available only after Manager approval."
+        );
+
+        return;
+
+    }
+
+
+    const salary =
+        currentSalary;
+
+
+    const billWindow =
+        window.open(
+            "",
+            "_blank"
+        );
+
+
+    if (!billWindow) {
+
+        alert(
+            "Please allow pop-ups to download the Salary Bill."
+        );
+
+        return;
+
+    }
+
+
+    billWindow.document.write(`
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Salary Bill</title>
+
+<style>
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    padding: 40px;
+
+    color: #222;
+
+}
+
+.company {
+
+    text-align: center;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+}
+
+.title {
+
+    text-align: center;
+
+    font-size: 28px;
+
+    margin-top: 15px;
+
+    color: #1e3c72;
+
+}
+
+.month {
+
+    text-align: center;
+
+    margin: 12px;
+
+}
+
+.approved {
+
+    text-align: center;
+
+    margin: 20px auto;
+
+    padding: 10px;
+
+    width: 250px;
+
+    background: #d4edda;
+
+    color: #155724;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 25px;
+
+}
+
+td {
+
+    border: 1px solid #ccc;
+
+    padding: 12px;
+
+}
+
+td:first-child {
+
+    font-weight: bold;
+
+}
+
+.total {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+}
+
+.credit {
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    text-align: center;
+
+    background: #d4edda;
+
+    color: #155724;
+
+    font-weight: bold;
+
+    line-height: 1.6;
+
+}
+
+.footer {
+
+    text-align: center;
+
+    margin-top: 40px;
+
+    color: #777;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="company">
+
+SB Enterprises Private LTD
+
+</div>
+
+
+<div class="title">
+
+Salary Bill
+
+</div>
+
+
+<div class="month">
+
+Salary Month:
+${formatMonth(currentMonth)}
+
+</div>
+
+
+<div class="approved">
+
+✅ APPROVED BY MANAGER
+
+</div>
+
+
+<table>
+
+
+<tr>
+
+<td>Employee ID</td>
+
+<td>${salary.employeeId || "-"}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Employee Name</td>
+
+<td>${salary.employeeName || "-"}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Daily Salary</td>
+
+<td>${formatMoney(salary.dailySalary)}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Working Days</td>
+
+<td>${salary.totalWorkingDays ?? 0}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Present Days</td>
+
+<td>${salary.presentDays ?? 0}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Absent Days</td>
+
+<td>${salary.absentDays ?? 0}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Leave Days</td>
+
+<td>${salary.leaveDays ?? 0}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Attendance Based Salary</td>
+
+<td>${formatMoney(salary.attendanceBasedSalary)}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Attendance Salary</td>
+
+<td>${formatMoney(salary.attendanceSalary)}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Bonus</td>
+
+<td>${formatMoney(salary.bonus)}</td>
+
+</tr>
+
+
+<tr>
+
+<td>PF (12%)</td>
+
+<td>${formatMoney(salary.pf)}</td>
+
+</tr>
+
+
+<tr class="total">
+
+<td>Net Salary</td>
+
+<td>${formatMoney(salary.netSalary)}</td>
+
+</tr>
+
+
+</table>
+
+
+<div class="credit">
+
+💳 CASH CREDIT
+
+<br>
+
+Monthly salary approved by Manager.
+
+<br>
+
+Salary credited successfully.
+
+</div>
+
+
+<div class="footer">
+
+SB Enterprises Private LTD
+
+</div>
+
+
+<script>
+
+window.onload = function() {
+
+    window.print();
+
+};
+
+<\/script>
+
+
+</body>
+
+</html>
+
+`);
+
+
+    billWindow.document.close();
+
+}
+
+
+/* =========================
+   LOGOUT
+   ========================= */
+
+function openLogout() {
+
+    document.getElementById(
+        "logoutPopup"
+    ).style.display =
+        "flex";
+
+}
+
+
+function logoutNo() {
+
+    document.getElementById(
+        "logoutPopup"
+    ).style.display =
+        "none";
+
+}
+
+
+function logoutYes() {
+
+    localStorage.clear();
+
+    sessionStorage.clear();
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+/* =========================
+   MESSAGES
+   ========================= */
+
+function showError(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "errorMessage"
+        );
+
+
+    box.innerText =
+        message;
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+function showSuccess(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "successMessage"
+        );
+
+
+    box.innerText =
+        message;
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+function hideMessages() {
+
+    document.getElementById(
+        "errorMessage"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "successMessage"
+    ).style.display =
+        "none";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

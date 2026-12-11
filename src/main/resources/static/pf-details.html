@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PF Details</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+        .top-bar {
+            height: 60px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            color: white;
+        }
+
+        .company-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #c62828;
+        }
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h2 {
+            text-align: center;
+            color: #1e3c72;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10px;
+            border-bottom: 1px solid #e5e5e5;
+            gap: 20px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row span {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .detail-row strong {
+            color: #1e3c72;
+            font-size: 16px;
+            text-align: right;
+        }
+
+        .pf-row {
+            margin-top: 10px;
+            padding: 18px 10px;
+            background: #eef5ff;
+            border-radius: 8px;
+        }
+
+        .pf-row strong {
+            color: #0b63ce;
+            font-size: 18px;
+        }
+        .withdraw-section {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f8fbff;
+            border: 1px solid #dbe8f8;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .withdraw-section h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #1e3c72;
+            font-size: 20px;
+        }
+
+        .withdraw-section p {
+            color: #666;
+            font-size: 14px;
+            margin: 8px 0 15px;
+        }
+
+        .withdraw-amount {
+            margin: 15px 0;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .withdraw-amount strong {
+            color: #0b63ce;
+            font-size: 18px;
+        }
+
+        .withdraw-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 25px;
+            background: #1e3c72;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .withdraw-btn:hover {
+            background: #16315d;
+        }
+        .back-btn {
+            display: block;
+            width: 220px;
+            margin: 30px auto 0;
+            padding: 12px;
+            text-align: center;
+            background: #1e3c72;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #16315d;
+        }
+        .logout-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logout-box {
+            background: white;
+            width: 350px;
+            max-width: 90%;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-box h3 {
+            margin-top: 0;
+            color: #1e3c72;
+        }
+
+        .logout-box p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .yes-btn,
+        .no-btn {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #e53935;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background: #c62828;
+        }
+
+        .no-btn {
+            background: #ddd;
+            color: #333;
+        }
+
+        .no-btn:hover {
+            background: #bbb;
+        }
+        @media (max-width: 600px) {
+
+            .top-bar {
+                padding: 0 15px;
+            }
+
+            .company-name {
+                font-size: 17px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .detail-row {
+                padding: 13px 5px;
+            }
+
+            .detail-row span,
+            .detail-row strong {
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="top-bar">
+
+        <div class="company-name">
+            SB Enterprises Private LTD
+        </div>
+
+        <button
+            class="logout-btn"
+            onclick="confirmLogout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>
+                Employee Management System
+            </h1>
+
+            <p>
+                Employee PF Details
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>
+                PF Details
+            </h2>
+
+
+            <!-- Employee ID -->
+
+            <div class="detail-row">
+
+                <span>
+                    Employee ID
+                </span>
+
+                <strong id="employeeId">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <!-- Employee Name -->
+
+            <div class="detail-row">
+
+                <span>
+                    Employee Name
+                </span>
+
+                <strong id="employeeName">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <!-- Month -->
+
+            <div class="detail-row">
+
+                <span>
+                    Salary Month
+                </span>
+
+                <strong id="pfMonth">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <!-- Daily Salary -->
+
+            <div class="detail-row">
+
+                <span>
+                    Daily Salary
+                </span>
+
+                <strong id="dailySalary">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <!-- Present Days -->
+
+            <div class="detail-row">
+
+                <span>
+                    Present Days
+                </span>
+
+                <strong id="presentDays">
+                    0
+                </strong>
+
+            </div>
+
+
+            <!-- Net Salary -->
+
+            <div class="detail-row">
+
+                <span>
+                    Net Salary
+                </span>
+
+                <strong id="netSalary">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <!-- PF Percentage -->
+
+            <div class="detail-row">
+
+                <span>
+                    PF Percentage
+                </span>
+
+                <strong>
+                    12%
+                </strong>
+
+            </div>
+
+
+            <!-- PF Amount -->
+
+            <div class="detail-row pf-row">
+
+                <span>
+                    Total PF Contribution
+                </span>
+
+                <strong id="pfAmount">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <!-- PF Withdrawal -->
+
+            <div class="withdraw-section">
+
+                <h3>
+                    PF Withdrawal
+                </h3>
+
+                <p>
+                    You can request withdrawal of your available PF amount.
+                </p>
+
+                <div class="withdraw-amount">
+
+                    Available PF Amount:
+
+                    <strong id="withdrawPfAmount">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+                <a
+                    href="pf-withdraw.html"
+                    class="withdraw-btn">
+
+                    💰 PF Withdraw
+
+                </a>
+
+            </div>
+
+
+            <!-- Back -->
+
+            <a
+                href="employeelogin.html"
+                class="back-btn">
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Logout Popup -->
+
+    <div
+        class="logout-popup"
+        id="logoutPopup">
+
+        <div class="logout-box">
+
+            <h3>
+                Logout Confirmation
+            </h3>
+
+            <p>
+                Are you sure you want to logout?
+            </p>
+
+            <div class="popup-buttons">
+
+                <button
+                    class="yes-btn"
+                    onclick="logoutYes()">
+
+                    Yes
+
+                </button>
+
+                <button
+                    class="no-btn"
+                    onclick="logoutNo()">
+
+                    No
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Get values from sessionStorage
+
+        const employeeId =
+            sessionStorage.getItem("pfEmployeeId");
+
+        const employeeName =
+            sessionStorage.getItem("pfEmployeeName");
+
+        const pfMonth =
+            sessionStorage.getItem("pfMonth");
+
+        const dailySalary =
+            sessionStorage.getItem("pfDailySalary");
+
+        const presentDays =
+            sessionStorage.getItem("pfPresentDays");
+
+        const netSalary =
+            sessionStorage.getItem("pfNetSalary");
+
+        const pfAmount =
+            sessionStorage.getItem("pfAmount");
+
+
+        // Employee ID
+
+        document.getElementById("employeeId").textContent =
+            employeeId || "N/A";
+
+
+        // Employee Name
+
+        document.getElementById("employeeName").textContent =
+            employeeName || "N/A";
+
+
+        // Salary Month
+
+        if (pfMonth) {
+
+            const parts =
+                pfMonth.split("-");
+
+            if (parts.length === 2) {
+
+                const year = parts[0];
+
+                const month = parts[1];
+
+                const date =
+                    new Date(
+                        Number(year),
+                        Number(month) - 1
+                    );
+
+                const formattedMonth =
+                    date.toLocaleString(
+                        "en-US",
+                        {
+                            month: "long",
+                            year: "numeric"
+                        }
+                    );
+
+                document
+                    .getElementById("pfMonth")
+                    .textContent =
+                    formattedMonth;
+
+            } else {
+
+                document
+                    .getElementById("pfMonth")
+                    .textContent =
+                    pfMonth;
+            }
+
+        } else {
+
+            document
+                .getElementById("pfMonth")
+                .textContent =
+                "N/A";
+        }
+
+
+        // Daily Salary
+
+        if (dailySalary !== null
+                && dailySalary !== "") {
+
+            document
+                .getElementById("dailySalary")
+                .textContent =
+                "₹" + Number(dailySalary).toFixed(2);
+
+        } else {
+
+            document
+                .getElementById("dailySalary")
+                .textContent =
+                "N/A";
+        }
+
+
+        // Present Days
+
+        if (presentDays !== null
+                && presentDays !== "") {
+
+            document
+                .getElementById("presentDays")
+                .textContent =
+                presentDays;
+
+        } else {
+
+            document
+                .getElementById("presentDays")
+                .textContent =
+                "0";
+        }
+
+
+        // Net Salary
+
+        if (netSalary !== null
+                && netSalary !== "") {
+
+            document
+                .getElementById("netSalary")
+                .textContent =
+                "₹" + Number(netSalary).toFixed(2);
+
+        } else {
+
+            document
+                .getElementById("netSalary")
+                .textContent =
+                "N/A";
+        }
+
+
+        // PF Amount
+
+        if (pfAmount !== null
+                && pfAmount !== "") {
+
+            const formattedPf =
+                "₹" + Number(pfAmount).toFixed(2);
+
+            document
+                .getElementById("pfAmount")
+                .textContent =
+                formattedPf;
+
+            document
+                .getElementById("withdrawPfAmount")
+                .textContent =
+                formattedPf;
+
+        } else {
+
+            document
+                .getElementById("pfAmount")
+                .textContent =
+                "N/A";
+
+            document
+                .getElementById("withdrawPfAmount")
+                .textContent =
+                "₹0.00";
+        }
+
+
+        // Logout Popup
+
+        function confirmLogout() {
+
+            document
+                .getElementById("logoutPopup")
+                .style.display =
+                "flex";
+        }
+
+
+        function logoutYes() {
+
+            localStorage.clear();
+
+            sessionStorage.clear();
+
+            window.location.href =
+                "login.html";
+        }
+
+
+        function logoutNo() {
+
+            document
+                .getElementById("logoutPopup")
+                .style.display =
+                "none";
+        }
+
+    </script>
+
+</body>
+
+</html>

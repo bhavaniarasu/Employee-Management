@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard - SB Enterprises Private LTD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px 25px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+        }
+
+        .company-name {
+            font-size: 30px;
+            font-weight: bold;
+            color: #172554;
+            text-align: center;
+        }
+
+        .logout-btn {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            width: auto;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #dc2626;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* LOGOUT POPUP */
+
+        .logout-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logout-box {
+            background: white;
+            width: 320px;
+            max-width: 90%;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-box h3 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        .logout-box p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .logout-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .yes-btn,
+        .no-btn {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #e53935;
+            color: white;
+        }
+
+        .no-btn {
+            background: #777;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background: #c62828;
+        }
+
+        .no-btn:hover {
+            background: #555;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(135deg, #4b0082, #8e2de2);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+            font-family: Georgia, serif;
+        }
+
+        .header p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            width: 80%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        .dashboard h2 {
+            color: #4b0082;
+            font-family: Georgia, serif;
+            margin-bottom: 30px;
+        }
+
+        /* SERVICE CARDS */
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .service-box {
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-box h3 {
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .service-box p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .service-box button {
+            background: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .service-box button:hover {
+            background: #eeeeee;
+        }
+
+        /* ORIGINAL GRADIENT COLOURS */
+
+        .details {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .salary {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+        }
+
+        .pf {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+        }
+
+        .attendance {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+        }
+
+        .update {
+            background: linear-gradient(135deg, #396afc, #2948ff);
+        }
+
+        .resignation {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .id-card {
+            background: linear-gradient(135deg, #4776e6, #8e54e9);
+        }
+
+        /* STATUS */
+
+        .status-panel {
+            display: none;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        .status-panel h3 {
+            margin-top: 0;
+        }
+
+        .status-approved {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .status-removed {
+            background: #fff1f2;
+            color: #9f1239;
+            border: 1px solid #fda4af;
+        }
+
+        .removed-details {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            color: #333;
+        }
+
+        .removed-details p {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .error-message {
+            display: none;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .loading-message {
+            color: #555;
+            margin: 20px 0;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #777;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .top-bar {
+                padding: 15px 10px;
+                min-height: 60px;
+            }
+
+            .company-name {
+                font-size: 20px;
+                padding-right: 75px;
+                padding-left: 5px;
+            }
+
+            .logout-btn {
+                right: 10px;
+                top: 12px;
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                width: 92%;
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+        <div class="company-name">
+            SB Enterprises Private LTD
+        </div>
+
+        <button class="logout-btn" onclick="confirmLogout()">
+            Logout
+        </button>
+    </div>
+
+    <!-- HEADER -->
+
+    <div class="header">
+        <h1>Employee Dashboard</h1>
+        <p id="welcomeMessage">Welcome to Employee Services</p>
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard" id="dashboard">
+
+        <h2>Employee Services</h2>
+
+        <div id="loadingMessage" class="loading-message">
+            Loading employee details...
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            Unable to load employee details. Please login again and try.
+        </div>
+
+        <!-- EMPLOYEE STATUS -->
+
+        <div id="statusPanel" class="status-panel">
+            <h3 id="statusTitle">Employee Status</h3>
+            <p id="statusMessage"></p>
+
+            <div id="removedDetails" class="removed-details">
+                <p><strong>Removal Reason:</strong>
+                    <span id="removalReason">Not provided</span>
+                </p>
+
+                <p><strong>Net Salary:</strong>
+                    <span id="netSalary">Not available</span>
+                </p>
+
+                <p><strong>PF Amount:</strong>
+                    <span id="pfAmount">Not available</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- SERVICE CARDS -->
+
+        <div class="services" id="services">
+
+            <!-- MY DETAILS -->
+
+            <div class="service-box details">
+                <h3>👤 My Details</h3>
+                <p>View your registered employee information.</p>
+                <button onclick="navigateTo('my-details.html')">
+                    View Details
+                </button>
+            </div>
+
+            <!-- MY SALARY -->
+
+            <div class="service-box salary">
+                <h3>💰 My Salary</h3>
+                <p>View your salary details and salary information.</p>
+                <button onclick="navigateTo('my-salary.html')">
+                    View Salary
+                </button>
+            </div>
+
+            <!-- MY PF -->
+
+            <div class="service-box pf">
+                <h3>📄 My PF Details</h3>
+                <p>View your Provident Fund details.</p>
+                <button onclick="navigateTo('my-pf.html')">
+                    View PF
+                </button>
+            </div>
+
+            <!-- ATTENDANCE -->
+
+            <div class="service-box attendance">
+                <h3>📅 My Attendance</h3>
+                <p>View your attendance records.</p>
+                <button onclick="navigateTo('my-attendance.html')">
+                    View Attendance
+                </button>
+            </div>
+
+            <!-- UPDATE DETAILS -->
+
+            <div class="service-box update">
+                <h3>✏️ Update My Details</h3>
+                <p>View the page for updating your employee details.</p>
+                <button onclick="navigateTo('update-details.html')">
+                    Update Details
+                </button>
+            </div>
+
+            <!-- RESIGNATION -->
+
+            <div class="service-box resignation">
+                <h3>📋 Resignation</h3>
+                <p>Submit or view your resignation request.</p>
+                <button onclick="navigateTo('resignation.html')">
+                    Resignation
+                </button>
+            </div>
+
+            <!-- ID CARD -->
+
+            <div class="service-box id-card">
+                <h3>🪪 My ID Card</h3>
+                <p>View your employee ID card and download it as a PDF.</p>
+                <button onclick="navigateTo('employee-id-card.html')">
+                    View ID Card
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        Employee Management System © 2026
+    </div>
+
+    <!-- LOGOUT CONFIRMATION POPUP -->
+
+    <div id="logoutPopup" class="logout-popup">
+        <div class="logout-box">
+
+            <h3>Logout</h3>
+            <p>Are you sure you want to logout?</p>
+
+            <div class="logout-actions">
+                <button class="yes-btn" onclick="logoutYes()">
+                    Yes
+                </button>
+
+                <button class="no-btn" onclick="logoutNo()">
+                    No
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        
+const API = "http://localhost:8080";
+
+let currentEmployee = null;
+
+/* GET EMPLOYEE ID */
+
+function getEmployeeId() {
+    return (
+        localStorage.getItem("employeeId") ||
+        sessionStorage.getItem("employeeId")
+    );
+}
+
+/* FORMAT MONEY */
+
+function formatMoney(value) {
+    if (value === null || value === undefined || value === "") {
+        return "Not available";
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return String(value);
+    }
+
+    return "₹" + number.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+/* SAFE TEXT */
+
+function displayValue(value) {
+    return value === null || value === undefined || value === ""
+        ? "Not provided"
+        : String(value);
+}
+
+/* PAGE NAVIGATION */
+
+function navigateTo(page) {
+    if (!currentEmployee) {
+        alert("Employee details are not loaded. Please login again.");
+        return;
+    }
+
+    window.location.href = page;
+}
+
+/* LOAD EMPLOYEE */
+
+async function loadEmployee() {
+
+    const employeeId = getEmployeeId();
+
+    const loading = document.getElementById("loadingMessage");
+    const error = document.getElementById("errorMessage");
+
+    if (!employeeId) {
+        loading.style.display = "none";
+        error.style.display = "block";
+        error.textContent = "Employee ID not found. Please login again.";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            API + "/employees/employee-id/" +
+            encodeURIComponent(employeeId)
+        );
+
+        if (response.status === 404) {
+            await loadRemovedEmployee(employeeId);
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Failed to load employee details.");
+        }
+
+        const employee = await response.json();
+
+        if (!employee || !employee.employeeId) {
+            throw new Error("Invalid employee information.");
+        }
+
+        currentEmployee = employee;
+
+        loading.style.display = "none";
+        error.style.display = "none";
+
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, " +
+            displayValue(employee.firstName) +
+            (employee.lastName ? " " + employee.lastName : "");
+
+        const status = String(employee.status || "PENDING")
+            .trim()
+            .toUpperCase();
+
+        if (status === "REMOVED") {
+            showRemovedEmployee(employee, null);
+        } else if (
+            status === "APPROVED" ||
+            status === "ACTIVE"
+        ) {
+            showApprovedEmployee();
+        } else if (status === "REJECTED") {
+            showRejectedEmployee();
+        } else {
+            showPendingEmployee();
+        }
+
+    } catch (err) {
+        console.error("Employee loading error:", err);
+
+        loading.style.display = "none";
+        error.style.display = "block";
+        error.textContent =
+            "Unable to load employee details. Check that the backend is running and try again.";
+    }
+}
+
+/* APPROVED EMPLOYEE */
+
+function showApprovedEmployee() {
+
+    const panel = document.getElementById("statusPanel");
+
+    panel.style.display = "block";
+    panel.className = "status-panel status-approved";
+
+    document.getElementById("statusTitle").textContent =
+        "Application Approved";
+
+    document.getElementById("statusMessage").textContent =
+        "Your employee registration is approved. You can access your employee services.";
+
+    document.getElementById("removedDetails").style.display = "none";
+    document.getElementById("services").style.display = "grid";
+}
+
+/* PENDING EMPLOYEE */
+
+function showPendingEmployee() {
+
+    const panel = document.getElementById("statusPanel");
+
+    panel.style.display = "block";
+    panel.className = "status-panel status-pending";
+
+    document.getElementById("statusTitle").textContent =
+        "Application Pending";
+
+    document.getElementById("statusMessage").textContent =
+        "Your employee registration is awaiting approval.";
+
+    document.getElementById("removedDetails").style.display = "none";
+    document.getElementById("services").style.display = "none";
+}
+
+/* REJECTED EMPLOYEE */
+
+function showRejectedEmployee() {
+
+    const panel = document.getElementById("statusPanel");
+
+    panel.style.display = "block";
+    panel.className = "status-panel status-rejected";
+
+    document.getElementById("statusTitle").textContent =
+        "Application Rejected";
+
+    document.getElementById("statusMessage").textContent =
+        "Your employee registration has been rejected. Please contact the manager for details.";
+
+    document.getElementById("removedDetails").style.display = "none";
+    document.getElementById("services").style.display = "none";
+}
+
+/* REMOVED EMPLOYEE */
+
+async function loadRemovedEmployee(employeeId) {
+
+    try {
+        const response = await fetch(
+            API + "/employees/removed/" +
+            encodeURIComponent(employeeId)
+        );
+
+        if (!response.ok) {
+            throw new Error("Removed employee record not found.");
+        }
+
+        const removedEmployee = await response.json();
+
+        currentEmployee = removedEmployee;
+
+        document.getElementById("loadingMessage").style.display = "none";
+        document.getElementById("errorMessage").style.display = "none";
+
+        showRemovedEmployee(removedEmployee, removedEmployee);
+
+    } catch (err) {
+        console.error("Removed employee loading error:", err);
+
+        document.getElementById("loadingMessage").style.display = "none";
+        document.getElementById("errorMessage").style.display = "block";
+
+        document.getElementById("errorMessage").textContent =
+            "Employee record could not be found. Please contact the manager.";
+    }
+}
+
+/* SHOW REMOVED EMPLOYEE */
+
+function showRemovedEmployee(employee, removedRecord) {
+
+    const panel = document.getElementById("statusPanel");
+
+    panel.style.display = "block";
+    panel.className = "status-panel status-removed";
+
+    document.getElementById("statusTitle").textContent =
+        "Employee Status: REMOVED";
+
+    document.getElementById("statusMessage").textContent =
+        "Your employment record has been marked as removed. The details available below are shown for reference.";
+
+    document.getElementById("services").style.display = "none";
+
+    const details = document.getElementById("removedDetails");
+    details.style.display = "block";
+
+    const record = removedRecord || employee || {};
+
+    document.getElementById("removalReason").textContent =
+        displayValue(
+            record.removalReason ||
+            record.reason ||
+            record.removedReason
+        );
+
+    document.getElementById("netSalary").textContent =
+        formatMoney(
+            record.netSalary !== undefined
+                ? record.netSalary
+                : employee.netSalary
+        );
+
+    document.getElementById("pfAmount").textContent =
+        formatMoney(
+            record.pfAmount !== undefined
+                ? record.pfAmount
+                : employee.pfAmount
+        );
+}
+
+/* LOGOUT POPUP */
+
+function confirmLogout() {
+    document.getElementById("logoutPopup").style.display = "flex";
+}
+
+function logoutYes() {
+
+    localStorage.clear();
+    sessionStorage.clear();
+
+    window.location.replace("login.html");
+}
+
+function logoutNo() {
+    document.getElementById("logoutPopup").style.display = "none";
+}
+
+/* CLOSE POPUP WHEN CLICKING OUTSIDE */
+
+document.getElementById("logoutPopup").addEventListener("click", function (event) {
+
+    if (event.target === this) {
+        logoutNo();
+    }
+
+});
+
+/* BROWSER BACK BUTTON HANDLING */
+
+history.pushState({ page: "dashboard" }, "", window.location.href);
+
+window.addEventListener("popstate", function () {
+    window.location.replace("login.html");
+});
+
+/* START */
+
+loadEmployee();
+
+    </script>
+
+</body>
+</html>

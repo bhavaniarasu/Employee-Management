@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>New Employee Registration</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f7fb;
+
+            margin: 0;
+
+            min-height: 100vh;
+        }
+        .top-bar {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 100%;
+
+            padding: 20px 25px;
+
+            background: white;
+
+            position: relative;
+        }
+
+
+        .company-name {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            color: #172554;
+        }
+        .page-content {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 35px 15px;
+
+        }
+        .box {
+
+            background: white;
+
+            width: 380px;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 0 15px gray;
+
+            text-align: center;
+        }
+
+
+        h2 {
+
+            color: #172554;
+
+            margin-bottom: 20px;
+        }
+        input {
+
+            width: 90%;
+
+            padding: 12px;
+
+            margin: 10px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            box-sizing: border-box;
+
+            font-size: 14px;
+        }
+
+
+        input:focus {
+
+            outline: none;
+
+            border-color: #172554;
+
+        }
+        .password-box {
+
+            position: relative;
+
+            width: 90%;
+
+            margin: 10px auto;
+        }
+
+
+        .password-box input {
+
+            width: 100%;
+
+            margin: 0;
+
+            padding-right: 45px;
+        }
+
+
+        .password-box span {
+
+            position: absolute;
+
+            right: 12px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            cursor: pointer;
+
+            font-size: 20px;
+
+            user-select: none;
+        }
+        button {
+
+            width: 95%;
+
+            padding: 12px;
+
+            margin-top: 15px;
+
+            background: #172554;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+
+        button:hover {
+
+            background: #243b7a;
+        }
+        .back-btn {
+
+            background: #555;
+
+            margin-top: 10px;
+        }
+
+
+        .back-btn:hover {
+
+            background: #333;
+        }
+        #message {
+
+            margin-top: 15px;
+
+            font-weight: bold;
+
+            min-height: 20px;
+        }
+        @media (max-width: 600px) {
+
+            .company-name {
+
+                font-size: 22px;
+
+            }
+
+
+            .top-bar {
+
+                padding: 18px 10px;
+
+            }
+
+
+            .page-content {
+
+                padding-top: 25px;
+
+            }
+
+
+            .box {
+
+                width: 95%;
+
+                padding: 25px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+<div class="top-bar">
+
+    <div class="company-name">
+
+        SB Enterprises Private LTD
+
+    </div>
+
+</div>
+<div class="page-content">
+
+
+    <div class="box">
+
+
+        <h2>
+
+            New Employee Registration
+
+        </h2>
+        <input
+
+            type="email"
+
+            id="email"
+
+            placeholder="Enter Email">
+        <div class="password-box">
+
+            <input
+
+                type="password"
+
+                id="password"
+
+                placeholder="Enter New Password">
+
+
+            <span
+
+                onclick="togglePassword('password', this)">
+
+                👁️
+
+            </span>
+
+        </div>
+        <div class="password-box">
+
+            <input
+
+                type="password"
+
+                id="confirmPassword"
+
+                placeholder="Confirm Password">
+
+
+            <span
+
+                onclick="togglePassword('confirmPassword', this)">
+
+                👁️
+
+            </span>
+
+        </div>
+        <button onclick="registerUser()">
+
+            Register
+
+        </button>
+
+
+
+        <p id="message"></p>
+        <button
+
+            class="back-btn"
+
+            onclick="location.href='login.html'">
+
+            Back to Login
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+function togglePassword(id, icon) {
+
+    const password =
+        document.getElementById(id);
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        icon.innerText = "🙈";
+
+    }
+
+    else {
+
+        password.type = "password";
+
+        icon.innerText = "👁️";
+
+    }
+
+}
+function registerUser() {
+
+
+    let email =
+        document.getElementById("email")
+            .value
+            .trim();
+
+
+    let password =
+        document.getElementById("password")
+            .value;
+
+
+    let confirmPassword =
+        document.getElementById("confirmPassword")
+            .value;
+
+
+    let message =
+        document.getElementById("message");
+
+
+    message.style.color = "red";
+
+    if (
+
+        email === "" ||
+
+        password === "" ||
+
+        confirmPassword === ""
+
+    ) {
+
+        message.innerText =
+            "Please fill all fields";
+
+        return;
+
+    }
+    if (!email.includes("@")) {
+
+        message.innerText =
+            "Please enter a valid email";
+
+        return;
+
+    }
+    if (password !== confirmPassword) {
+
+        message.innerText =
+            "Password and Confirm Password do not match";
+
+        return;
+
+    }    fetch(
+
+        "http://localhost:8080/register-new-user",
+
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                    "application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                username: email,
+
+                password: password
+
+            })
+
+        }
+
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+
+        if (data.success === true) {
+
+
+            message.style.color =
+                "green";
+
+
+            message.innerText =
+                "Registration successful. Please login.";
+            setTimeout(
+
+                function() {
+
+                    window.location.href =
+                        "login.html";
+
+                },
+
+                1500
+
+            );
+
+        }
+
+
+        else {
+
+
+            message.style.color =
+                "red";
+
+
+            message.innerText =
+                data.message;
+
+        }
+
+    })
+
+
+    .catch(error => {
+
+
+        console.error(error);
+
+
+        message.style.color =
+            "red";
+
+
+        message.innerText =
+            "Registration failed.";
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

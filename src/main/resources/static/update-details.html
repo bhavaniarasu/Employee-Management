@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Update Details</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        .top-bar {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px 25px;
+            width: 100%;
+            background: white;
+        }
+
+        .company-name {
+            font-size: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .top-bar button {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            width: auto;
+            padding: 9px 18px;
+            margin: 0;
+            border: none;
+            border-radius: 6px;
+            background: #008f8f;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .top-bar button:hover {
+            background: #006f6f;
+        }
+.logout-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box {
+    background: white;
+    width: 320px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.logout-box h3 {
+    margin-top: 0;
+    color: #222;
+}
+
+.logout-box p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.yes-btn,
+.no-btn {
+    border: none;
+    padding: 10px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.yes-btn {
+    background: #e53935;
+    color: white;
+}
+
+.no-btn {
+    background: #777;
+    color: white;
+}
+
+.yes-btn:hover {
+    background: #c62828;
+}
+
+.no-btn:hover {
+    background: #555;
+}
+        .header {
+            background: #1f4e79;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 30px auto;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+
+
+        h2 {
+            text-align: center;
+            color: #1f4e79;
+            margin-bottom: 25px;
+        }
+
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444;
+        }
+
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+
+        input:disabled {
+            background: #eeeeee;
+        }
+
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #1f4e79;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+
+        button:hover {
+            background: #163a5c;
+        }
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+
+        .success {
+            color: green;
+        }
+
+
+        .error {
+            color: red;
+        }
+        .section-title {
+            margin-top: 25px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1f4e79;
+            color: #1f4e79;
+        }
+        @media (max-width: 600px) {
+
+            .company-name {
+                font-size: 24px;
+            }
+
+            .top-bar {
+                padding: 15px;
+            }
+
+            .top-bar button {
+                right: 15px;
+                top: 12px;
+                padding: 7px 12px;
+                font-size: 13px;
+            }
+            
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+<div class="top-bar">
+
+    <div class="company-name">
+        SB Enterprises Private LTD
+    </div>
+
+    <button class="logout-btn" onclick="confirmLogout()">
+        Logout
+    </button>
+
+</div>
+<div class="header">
+
+    <h1>Employee Management System</h1>
+
+</div>
+<div class="container">
+
+    <div class="card">
+
+        <h2>Update Employee Details</h2>
+
+
+        <!-- Employee ID -->
+
+        <label>Employee ID</label>
+
+        <input
+            type="text"
+            id="employeeId"
+            placeholder="Enter Employee ID">
+
+
+        <button
+            type="button"
+            onclick="loadEmployee()">
+
+            Load Details
+
+        </button>
+
+
+        <!-- Personal Details -->
+
+        <h3 class="section-title">
+            Personal Details
+        </h3>
+
+
+        <label>First Name</label>
+
+        <input
+            type="text"
+            id="firstName">
+
+
+        <label>Last Name</label>
+
+        <input
+            type="text"
+            id="lastName">
+
+
+        <label>Date of Birth</label>
+
+        <input
+            type="date"
+            id="dob">
+
+
+        <label>Age</label>
+
+        <input
+            type="number"
+            id="age">
+
+
+        <label>Gender</label>
+
+        <select id="gender">
+
+            <option value="">
+                Select Gender
+            </option>
+
+            <option value="Male">
+                Male
+            </option>
+
+            <option value="Female">
+                Female
+            </option>
+
+            <option value="Other">
+                Other
+            </option>
+
+        </select>
+
+
+        <label>Nationality</label>
+
+        <input
+            type="text"
+            id="nationality">
+
+
+        <label>Education</label>
+
+        <input
+            type="text"
+            id="education">
+
+
+        <label>Skills</label>
+
+        <textarea id="skills"></textarea>
+
+
+        <!-- Contact Details -->
+
+        <h3 class="section-title">
+            Contact Details
+        </h3>
+
+
+        <label>Mobile Number</label>
+
+        <input
+            type="text"
+            id="mobile">
+
+
+        <label>Alternate Mobile Number</label>
+
+        <input
+            type="text"
+            id="anotherMobile">
+
+
+        <label>City</label>
+
+        <input
+            type="text"
+            id="city">
+
+
+        <label>Address</label>
+
+        <textarea id="address"></textarea>
+
+
+        <label>Pincode</label>
+
+        <input
+            type="text"
+            id="pincode">
+
+
+        <!-- Update Button -->
+
+        <button
+            type="button"
+            onclick="updateEmployee()">
+
+            Update Details
+
+        </button>
+
+
+        <div
+            id="message"
+            class="message">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Logout Confirmation Popup -->
+<div id="logoutPopup" class="logout-popup">
+    <div class="logout-box">
+        <h3>Logout</h3>
+        <p>Are you sure you want to logout?</p>
+
+        <div class="logout-actions">
+            <button class="yes-btn" onclick="logoutYes()">Yes</button>
+            <button class="no-btn" onclick="logoutNo()">No</button>
+        </div>
+    </div>
+</div>
+<script>
+
+function loadEmployee() {
+
+    const employeeId =
+        document.getElementById("employeeId")
+        .value.trim();
+
+    const message =
+        document.getElementById("message");
+
+
+    message.textContent = "";
+
+    message.className = "message";
+
+
+    if (!employeeId) {
+
+        message.textContent =
+            "Please enter Employee ID.";
+
+        message.classList.add("error");
+
+        return;
+    }
+
+
+    fetch(
+        "http://localhost:8080/employees/employee-id/"
+        + encodeURIComponent(employeeId)
+    )
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Employee not found");
+        }
+
+        return response.json();
+
+    })
+
+    .then(employee => {
+
+        if (!employee) {
+
+            throw new Error("Employee not found");
+        }
+
+
+        // Fill existing details
+
+        document.getElementById("firstName").value =
+            employee.firstName || "";
+
+        document.getElementById("lastName").value =
+            employee.lastName || "";
+
+        document.getElementById("dob").value =
+            employee.dob || "";
+
+        document.getElementById("age").value =
+            employee.age || "";
+
+        document.getElementById("gender").value =
+            employee.gender || "";
+
+        document.getElementById("nationality").value =
+            employee.nationality || "";
+
+        document.getElementById("education").value =
+            employee.education || "";
+
+        document.getElementById("skills").value =
+            employee.skills || "";
+
+        document.getElementById("mobile").value =
+            employee.mobile || "";
+
+        document.getElementById("anotherMobile").value =
+            employee.anotherMobile || "";
+
+        document.getElementById("city").value =
+            employee.city || "";
+
+        document.getElementById("address").value =
+            employee.address || "";
+
+        document.getElementById("pincode").value =
+            employee.pincode || "";
+
+
+        message.textContent =
+            "Employee details loaded successfully.";
+
+        message.classList.add("success");
+
+    })
+
+    .catch(error => {
+
+        console.error(error);
+
+        message.textContent =
+            "Employee ID not found.";
+
+        message.classList.add("error");
+
+    });
+
+}
+function updateEmployee() {
+
+    const employeeId =
+        document.getElementById("employeeId")
+        .value.trim();
+
+    const message =
+        document.getElementById("message");
+
+    message.textContent = "";
+    message.className = "message";
+
+
+    if (!employeeId) {
+
+        message.textContent =
+            "Please enter Employee ID.";
+
+        message.classList.add("error");
+
+        return;
+    }
+
+
+    const updatedEmployee = {
+
+        firstName:
+            document.getElementById("firstName").value.trim(),
+
+        lastName:
+            document.getElementById("lastName").value.trim(),
+
+        dob:
+            document.getElementById("dob").value,
+
+        age:
+            Number(
+                document.getElementById("age").value
+            ),
+
+        gender:
+            document.getElementById("gender").value,
+
+        nationality:
+            document.getElementById("nationality").value.trim(),
+
+        education:
+            document.getElementById("education").value.trim(),
+
+        skills:
+            document.getElementById("skills").value.trim(),
+
+        mobile:
+            document.getElementById("mobile").value.trim(),
+
+        anotherMobile:
+            document.getElementById("anotherMobile").value.trim(),
+
+        city:
+            document.getElementById("city").value.trim(),
+
+        address:
+            document.getElementById("address").value.trim(),
+
+        pincode:
+            document.getElementById("pincode").value.trim()
+    };
+    fetch(
+        "http://localhost:8080/employee-update-requests/submit/"
+        + encodeURIComponent(employeeId),
+        {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(updatedEmployee)
+
+        }
+    )
+
+    .then(response => {
+
+        return response.text().then(text => {
+
+            if (!response.ok) {
+                throw new Error(text || "Update request failed");
+            }
+
+            return text;
+        });
+
+    })
+
+    .then(data => {
+
+        message.textContent =
+            "Update request submitted successfully. Please wait for Manager approval.";
+
+        message.classList.add("success");
+
+    })
+
+    .catch(error => {
+
+        console.error(error);
+
+        message.textContent =
+            error.message ||
+            "Failed to submit update request.";
+
+        message.classList.add("error");
+
+    });
+
+}
+function logout() {
+
+    window.location.href = "login.html";
+
+}
+function confirmLogout() {
+    document.getElementById("logoutPopup").style.display = "flex";
+}
+
+function logoutYes() {
+    localStorage.clear();
+    sessionStorage.clear();
+
+    window.location.href = "login.html";
+}
+
+function logoutNo() {
+    document.getElementById("logoutPopup").style.display = "none";
+}
+</script>
+
+</body>
+
+</html>

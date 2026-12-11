@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Attendance</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+}
+.top-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 25px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.company-name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #172554;
+    text-align: center;
+}
+
+.top-bar button {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    width: auto;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #dc2626;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.top-bar button:hover {
+    background: #b91c1c;
+}
+.logout-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.logout-box {
+    background: white;
+    width: 320px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.logout-box h3 {
+    margin-top: 0;
+    color: #222;
+}
+
+.logout-box p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.yes-btn,
+.no-btn {
+    border: none;
+    padding: 10px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.yes-btn {
+    background: #e53935;
+    color: white;
+}
+
+.no-btn {
+    background: #777;
+    color: white;
+}
+
+.yes-btn:hover {
+    background: #c62828;
+}
+
+.no-btn:hover {
+    background: #555;
+}
+.header {
+    background: linear-gradient(135deg, #396afc, #2948ff);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 35px;
+    font-family: Georgia, serif;
+}
+
+.header p {
+    margin-top: 10px;
+}
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #396afc;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2948ff;
+}
+.summary {
+    display: none;
+    margin-top: 30px;
+    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.box {
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    color: white;
+}
+
+.box h3 {
+    margin: 0 0 10px;
+}
+
+.present {
+    background: #28a745;
+}
+
+.absent {
+    background: #dc3545;
+}
+
+.leave {
+    background: #f39c12;
+}
+table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+    display: none;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #396afc;
+    color: white;
+}
+.message {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+.back-btn {
+    display: block;
+    margin: 30px auto 0;
+    background: #1e3c72;
+}
+
+.back-btn:hover {
+    background: #142b52;
+}
+@media (max-width: 600px) {
+
+    .top-bar {
+        padding: 15px 10px;
+    }
+
+    .company-name {
+        font-size: 22px;
+        padding-right: 70px;
+        padding-left: 10px;
+    }
+
+    .top-bar button {
+        right: 10px;
+        top: 12px;
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .container {
+        width: 94%;
+        padding: 20px;
+        margin: 25px auto;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 9px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="top-bar">
+
+    <div class="company-name">
+        SB Enterprises Private LTD
+    </div>
+
+    <button class="logout-btn" onclick="confirmLogout()">
+        Logout
+    </button>
+
+</div>
+<div class="header">
+
+    <h1>My Attendance</h1>
+
+    <p>Employee Attendance Details</p>
+
+</div>
+<div class="container">
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="employeeId"
+            placeholder="Enter Employee ID">
+
+        <button onclick="viewAttendance()">
+            View Attendance
+        </button>
+
+    </div>
+
+
+    <div class="message" id="message"></div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary" id="summary">
+
+        <div class="box present">
+
+            <h3>Present</h3>
+
+            <span id="presentCount">
+                0
+            </span>
+
+        </div>
+
+
+        <div class="box absent">
+
+            <h3>Absent</h3>
+
+            <span id="absentCount">
+                0
+            </span>
+
+        </div>
+
+
+        <div class="box leave">
+
+            <h3>Leave</h3>
+
+            <span id="leaveCount">
+                0
+            </span>
+
+        </div>
+
+    </div>
+    <table id="attendanceTable">
+
+        <thead>
+
+            <tr>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="attendanceBody">
+        </tbody>
+
+    </table>
+    <button
+        class="back-btn"
+        onclick="location.href='employeelogin.html'">
+
+        ← Back to Dashboard
+
+    </button>
+
+</div>
+<div id="logoutPopup" class="logout-popup">
+    <div class="logout-box">
+        <h3>Logout</h3>
+        <p>Are you sure you want to logout?</p>
+
+        <div class="logout-actions">
+            <button class="yes-btn" onclick="logoutYes()">Yes</button>
+            <button class="no-btn" onclick="logoutNo()">No</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+const API = "http://localhost:8080";
+
+// Get logged-in employee ID
+const loggedInEmployeeId =
+    localStorage.getItem("employeeId") ||
+    sessionStorage.getItem("employeeId");
+
+// Check login
+if (!loggedInEmployeeId) {
+    window.location.replace("login.html");
+}
+
+// Automatically show logged-in employee ID
+document.getElementById("employeeId").value =
+    loggedInEmployeeId || "";
+
+document.getElementById("employeeId").readOnly = true;
+
+
+async function viewAttendance() {
+
+    const employeeId =
+        document.getElementById("employeeId").value.trim();
+
+    const message = document.getElementById("message");
+    const summary = document.getElementById("summary");
+    const table = document.getElementById("attendanceTable");
+    const body = document.getElementById("attendanceBody");
+
+    if (!loggedInEmployeeId) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    if (employeeId === "") {
+        message.innerText = "Employee ID not found.";
+        message.style.color = "red";
+        return;
+    }
+
+    // Employee can view only their own attendance
+    if (employeeId !== loggedInEmployeeId) {
+        message.innerText = "Access denied.";
+        message.style.color = "red";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API + "/attendance/employee/" +
+            encodeURIComponent(employeeId),
+            {
+                method: "GET"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Attendance not found");
+        }
+
+        const attendance = await response.json();
+
+        if (!attendance || attendance.length === 0) {
+            message.innerText = "No attendance records found.";
+            message.style.color = "red";
+
+            summary.style.display = "none";
+            table.style.display = "none";
+            body.innerHTML = "";
+
+            return;
+        }
+
+        let present = 0;
+        let absent = 0;
+        let leave = 0;
+
+        body.innerHTML = "";
+
+        attendance.forEach(record => {
+
+            if (record.status === "PRESENT") {
+                present++;
+            } else if (record.status === "ABSENT") {
+                absent++;
+            } else if (record.status === "LEAVE") {
+                leave++;
+            }
+
+            const row = document.createElement("tr");
+
+            const dateCell = document.createElement("td");
+            dateCell.textContent = record.date || "";
+
+            const statusCell = document.createElement("td");
+            statusCell.textContent = record.status || "";
+
+            row.appendChild(dateCell);
+            row.appendChild(statusCell);
+
+            body.appendChild(row);
+        });
+
+        document.getElementById("presentCount").innerText = present;
+        document.getElementById("absentCount").innerText = absent;
+        document.getElementById("leaveCount").innerText = leave;
+
+        summary.style.display = "grid";
+        table.style.display = "table";
+
+        message.innerText = "Attendance loaded successfully.";
+        message.style.color = "green";
+
+    } catch (error) {
+
+        console.error("Attendance Error:", error);
+
+        message.innerText = "Cannot load attendance.";
+        message.style.color = "red";
+
+        summary.style.display = "none";
+        table.style.display = "none";
+    }
+}
+
+
+function confirmLogout() {
+    document.getElementById("logoutPopup").style.display = "flex";
+}
+
+
+function logoutYes() {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.replace("login.html");
+}
+
+
+function logoutNo() {
+    document.getElementById("logoutPopup").style.display = "none";
+}
+
+
+</script>
+
+</body>
+</html>

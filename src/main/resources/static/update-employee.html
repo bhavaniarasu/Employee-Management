@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Update Employee - SB Enterprises Private LTD</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #b02a37;
+        }
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            margin-top: 0;
+            color: #1e3c72;
+            border-bottom: 2px solid #e5e5e5;
+            padding-bottom: 12px;
+        }
+        .request-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            background: #fafcff;
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .employee-info {
+            line-height: 1.8;
+        }
+
+        .status {
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .details-box {
+            display: none;
+            background: #f4f7fb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .details-box p {
+            margin: 5px 0;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .button-row button {
+            border: none;
+            padding: 10px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .view-btn {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .approve-btn {
+            background: #198754;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #0b5ed7;
+        }
+
+        .approve-btn:hover {
+            background: #157347;
+        }
+
+        .reject-btn:hover {
+            background: #bb2d3b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .load-btn {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .load-btn:hover {
+            background: #162d55;
+        }
+
+        .update-btn {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .update-btn:hover {
+            background: #157347;
+        }
+
+        .details-form {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .message.success {
+            color: #198754;
+        }
+
+        .message.error {
+            color: #dc3545;
+        }
+        .logout-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logout-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        }
+
+        .logout-box h3 {
+            margin-top: 0;
+            color: #1e3c72;
+        }
+
+        .logout-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .yes-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .no-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        @media (max-width: 700px) {
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .logout-btn {
+                align-self: flex-end;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="header">
+
+        <div>
+            <h1>SB Enterprises Private LTD</h1>
+            <p>Update Employee Management</p>
+        </div>
+
+        <button class="logout-btn"
+                onclick="confirmLogout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <div class="container">
+        <div class="section">
+
+            <h2>Employee Update Requests</h2>
+
+            <div id="requestsContainer">
+
+                <div class="empty">
+                    Loading update requests...
+                </div>
+
+            </div>
+
+        </div>
+        <div class="section">
+
+            <h2>Employee Performance & Employment Type</h2>
+
+            <div class="form-group">
+
+                <label for="typeEmployeeId">
+                    Employee ID
+                </label>
+
+                <input
+                    type="text"
+                    id="typeEmployeeId"
+                    placeholder="Enter Employee ID">
+
+            </div>
+
+            <button
+                class="load-btn"
+                onclick="loadEmployeeType()">
+
+                Load Employee
+
+            </button>
+
+            <div id="typeMessage"
+                 class="message">
+            </div>
+
+
+            <!-- Employee Details -->
+
+            <div
+                id="typeDetails"
+                class="details-form">
+
+                <div class="form-group">
+
+                    <label>
+                        Employee Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="typeEmployeeName"
+                        readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Approval Type
+                    </label>
+
+                    <input
+                        type="text"
+                        id="currentType"
+                        readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="employeeType">
+                        Employment Type
+                    </label>
+
+                    <select id="employeeType">
+
+                        <option value="">
+                            -- Select Employment Type --
+                        </option>
+
+                        <option value="PERMANENT">
+                            PERMANENT
+                        </option>
+
+                        <option value="TEMPORARY">
+                            TEMPORARY
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="update-btn"
+                    onclick="updateEmployeeType()">
+
+                    Update Employment Type
+
+                </button>
+
+            </div>
+
+        </div>
+        <div class="section">
+
+            <h2>Fix Employee Department</h2>
+
+            <div class="form-group">
+
+                <label for="departmentEmployeeId">
+                    Employee ID
+                </label>
+
+                <input
+                    type="text"
+                    id="departmentEmployeeId"
+                    placeholder="Enter Employee ID">
+
+            </div>
+
+            <button
+                class="load-btn"
+                onclick="loadEmployeeDepartment()">
+
+                Load Employee
+
+            </button>
+
+            <div id="departmentMessage"
+                 class="message">
+            </div>
+
+
+            <div
+                id="departmentDetails"
+                class="details-form">
+
+                <div class="form-group">
+
+                    <label>
+                        Employee Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="departmentEmployeeName"
+                        readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Current Department
+                    </label>
+
+                    <input
+                        type="text"
+                        id="currentDepartment"
+                        readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="department">
+                        Department
+                    </label>
+
+                    <select id="department">
+
+                        <option value="">
+                            -- Select Department --
+                        </option>
+
+                        <option value="Software Development Engineering">
+                            Software Development Engineering
+                        </option>
+
+                        <option value="Quality Assurance & Testing">
+                            Quality Assurance & Testing
+                        </option>
+
+                        <option value="UI / UX Design">
+                            UI / UX Design
+                        </option>
+
+                        <option value="Data Science & Analytics">
+                            Data Science & Analytics
+                        </option>
+
+                        <option value="IT Infrastructure & DevOps">
+                            IT Infrastructure & DevOps
+                        </option>
+
+                        <option value="Cyber Security">
+                            Cyber Security
+                        </option>
+
+                        <option value="Technical Support & Help Desk">
+                            Technical Support & Help Desk
+                        </option>
+
+                        <option value="Product / Project Management">
+                            Product / Project Management
+                        </option>
+
+                        <option value="Human Resources">
+                            Human Resources
+                        </option>
+
+                        <option value="Sales & Marketing">
+                            Sales & Marketing
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="update-btn"
+                    onclick="fixDepartment()">
+
+                    Fix Department
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+    <div
+        id="logoutPopup"
+        class="logout-popup">
+
+        <div class="logout-box">
+
+            <h3>
+                Confirm Logout
+            </h3>
+
+            <p>
+                Are you sure you want to logout?
+            </p>
+
+            <div class="logout-actions">
+
+                <button
+                    class="yes-btn"
+                    onclick="logoutYes()">
+
+                    Yes, Logout
+
+                </button>
+
+                <button
+                    class="no-btn"
+                    onclick="logoutNo()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        function loadUpdateRequests() {
+
+            const container =
+                document.getElementById(
+                    "requestsContainer"
+                );
+
+            container.innerHTML =
+                `<div class="empty">
+                    Loading update requests...
+                </div>`;
+
+            fetch(
+                "http://localhost:8080/employee-update-requests/pending"
+            )
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to load requests"
+                    );
+                }
+
+                return response.json();
+            })
+            .then(requests => {
+
+                container.innerHTML = "";
+
+                if (!requests
+                    || requests.length === 0) {
+
+                    container.innerHTML =
+                        `<div class="empty">
+                            No pending employee update requests.
+                        </div>`;
+
+                    return;
+                }
+
+                requests.forEach(request => {
+
+                    const card =
+                        document.createElement("div");
+
+                    card.className =
+                        "request-card";
+
+                    card.innerHTML = `
+
+                        <div class="request-header">
+
+                            <div class="employee-info">
+
+                                <strong>
+                                    Employee ID:
+                                </strong>
+
+                                ${request.employeeId || ""}
+
+                                <br>
+
+                                <strong>
+                                    Employee Name:
+                                </strong>
+
+                                ${(request.firstName || "")}
+                                ${(request.lastName || "")}
+
+                            </div>
+
+                            <span class="status pending">
+                                PENDING
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="details-${request.id}"
+                            class="details-box">
+
+                            <p>
+                                <strong>First Name:</strong>
+                                ${request.firstName || ""}
+                            </p>
+
+                            <p>
+                                <strong>Last Name:</strong>
+                                ${request.lastName || ""}
+                            </p>
+
+                            <p>
+                                <strong>Date of Birth:</strong>
+                                ${request.dob || ""}
+                            </p>
+
+                            <p>
+                                <strong>Age:</strong>
+                                ${request.age || ""}
+                            </p>
+
+                            <p>
+                                <strong>Gender:</strong>
+                                ${request.gender || ""}
+                            </p>
+
+                            <p>
+                                <strong>Nationality:</strong>
+                                ${request.nationality || ""}
+                            </p>
+
+                            <p>
+                                <strong>Education:</strong>
+                                ${request.education || ""}
+                            </p>
+
+                            <p>
+                                <strong>Skills:</strong>
+                                ${request.skills || ""}
+                            </p>
+
+                            <p>
+                                <strong>Mobile:</strong>
+                                ${request.mobile || ""}
+                            </p>
+
+                            <p>
+                                <strong>Another Mobile:</strong>
+                                ${request.anotherMobile || ""}
+                            </p>
+
+                            <p>
+                                <strong>City:</strong>
+                                ${request.city || ""}
+                            </p>
+
+                            <p>
+                                <strong>Address:</strong>
+                                ${request.address || ""}
+                            </p>
+
+                            <p>
+                                <strong>Pincode:</strong>
+                                ${request.pincode || ""}
+                            </p>
+
+                        </div>
+
+
+                        <div class="button-row">
+
+                            <button
+                                class="view-btn"
+                                onclick="viewDetails('${request.id}')">
+
+                                View Changes
+
+                            </button>
+
+                            <button
+                                class="approve-btn"
+                                onclick="approveRequest('${request.id}')">
+
+                                Approve
+
+                            </button>
+
+                            <button
+                                class="reject-btn"
+                                onclick="rejectRequest('${request.id}')">
+
+                                Reject
+
+                            </button>
+
+                        </div>
+                    `;
+
+                    container.appendChild(card);
+
+                });
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                container.innerHTML =
+                    `<div
+                        class="empty"
+                        style="color:red;">
+
+                        Failed to load update requests.
+
+                    </div>`;
+            });
+        }
+        function viewDetails(id) {
+
+            const details =
+                document.getElementById(
+                    "details-" + id
+                );
+
+            if (!details) {
+                return;
+            }
+
+            if (details.style.display === "block") {
+
+                details.style.display = "none";
+
+            } else {
+
+                details.style.display = "block";
+            }
+        }
+        function approveRequest(id) {
+
+            if (!confirm(
+                "Are you sure you want to approve this employee update?"
+            )) {
+
+                return;
+            }
+
+            fetch(
+                "http://localhost:8080/employee-update-requests/approve/"
+                + encodeURIComponent(id),
+                {
+                    method: "PUT"
+                }
+            )
+            .then(response => {
+
+                return response.text().then(text => {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            text || "Approval failed"
+                        );
+                    }
+
+                    return text;
+                });
+            })
+            .then(() => {
+
+                alert(
+                    "Employee update approved successfully."
+                );
+
+                loadUpdateRequests();
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                alert(
+                    error.message ||
+                    "Failed to approve update."
+                );
+            });
+        }function rejectRequest(id) {
+
+            if (!confirm(
+                "Are you sure you want to reject this employee update?"
+            )) {
+
+                return;
+            }
+
+            fetch(
+                "http://localhost:8080/employee-update-requests/reject/"
+                + encodeURIComponent(id),
+                {
+                    method: "PUT"
+                }
+            )
+            .then(response => {
+
+                return response.text().then(text => {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            text || "Rejection failed"
+                        );
+                    }
+
+                    return text;
+                });
+            })
+            .then(() => {
+
+                alert(
+                    "Employee update rejected."
+                );
+
+                loadUpdateRequests();
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                alert(
+                    error.message ||
+                    "Failed to reject update."
+                );
+            });
+        }
+        function loadEmployeeType() {
+
+            const employeeId =
+                document.getElementById(
+                    "typeEmployeeId"
+                ).value.trim();
+
+            const message =
+                document.getElementById(
+                    "typeMessage"
+                );
+
+            message.textContent = "";
+            message.className = "message";
+
+            if (!employeeId) {
+
+                message.textContent =
+                    "Please enter Employee ID.";
+
+                message.classList.add("error");
+
+                return;
+            }
+
+            fetch(
+                "http://localhost:8080/employees/employee-id/"
+                + encodeURIComponent(employeeId)
+            )
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Employee not found"
+                    );
+                }
+
+                return response.json();
+            })
+            .then(employee => {
+
+                document.getElementById(
+                    "typeDetails"
+                ).style.display = "block";
+
+
+                document.getElementById(
+                    "typeEmployeeName"
+                ).value =
+                    (employee.firstName || "")
+                    + " "
+                    + (employee.lastName || "");
+
+
+                // This is NEW / OLD
+                document.getElementById(
+                    "currentType"
+                ).value =
+                    employee.employeeType
+                    || "Not Set";
+
+
+                // This is PERMANENT / TEMPORARY
+                document.getElementById(
+                    "employeeType"
+                ).value =
+                    employee.employmentCategory
+                    || "";
+
+
+                // Manager-fixed department
+                document.getElementById(
+                    "currentDepartment"
+                ).value =
+                    employee.department
+                    || "Not Fixed";
+
+
+                document.getElementById(
+                    "department"
+                ).value =
+                    employee.department
+                    || "";
+
+
+                message.textContent =
+                    "Employee details loaded.";
+
+                message.classList.add(
+                    "success"
+                );
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                document.getElementById(
+                    "typeDetails"
+                ).style.display = "none";
+
+                message.textContent =
+                    "Employee ID not found.";
+
+                message.classList.add(
+                    "error"
+                );
+            });
+        }
+        function updateEmployeeType() {
+
+            const employeeId =
+                document.getElementById(
+                    "typeEmployeeId"
+                ).value.trim();
+
+            const employmentCategory =
+                document.getElementById(
+                    "employeeType"
+                ).value;
+
+            const message =
+                document.getElementById(
+                    "typeMessage"
+                );
+
+            message.textContent = "";
+            message.className = "message";
+
+
+            if (!employeeId) {
+
+                message.textContent =
+                    "Please enter Employee ID.";
+
+                message.classList.add(
+                    "error"
+                );
+
+                return;
+            }
+
+
+            if (!employmentCategory) {
+
+                message.textContent =
+                    "Please select Employment Type.";
+
+                message.classList.add(
+                    "error"
+                );
+
+                return;
+            }
+
+
+            fetch(
+                "http://localhost:8080/employees/change-employment-category/"
+                + encodeURIComponent(employeeId)
+                + "?employmentCategory="
+                + encodeURIComponent(employmentCategory),
+                {
+                    method: "PUT"
+                }
+            )
+            .then(response => {
+
+                return response.text().then(text => {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            text ||
+                            "Failed to update employment type"
+                        );
+                    }
+
+                    return text;
+                });
+            })
+            .then(() => {
+
+                message.textContent =
+                    "Employee employment type updated successfully.";
+
+                message.classList.add(
+                    "success"
+                );
+
+
+                // Reload updated employee information
+                loadEmployeeType();
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                message.textContent =
+                    error.message ||
+                    "Failed to update employment type.";
+
+                message.classList.add(
+                    "error"
+                );
+            });
+        }
+        function loadEmployeeDepartment() {
+
+            const employeeId =
+                document.getElementById(
+                    "departmentEmployeeId"
+                ).value.trim();
+
+            const message =
+                document.getElementById(
+                    "departmentMessage"
+                );
+
+            message.textContent = "";
+            message.className = "message";
+
+            if (!employeeId) {
+
+                message.textContent =
+                    "Please enter Employee ID.";
+
+                message.classList.add(
+                    "error"
+                );
+
+                return;
+            }
+
+
+            fetch(
+                "http://localhost:8080/employees/employee-id/"
+                + encodeURIComponent(employeeId)
+            )
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Employee not found"
+                    );
+                }
+
+                return response.json();
+            })
+            .then(employee => {
+
+                document.getElementById(
+                    "departmentDetails"
+                ).style.display = "block";
+
+
+                document.getElementById(
+                    "departmentEmployeeName"
+                ).value =
+                    (employee.firstName || "")
+                    + " "
+                    + (employee.lastName || "");
+
+
+                document.getElementById(
+                    "currentDepartment"
+                ).value =
+                    employee.department
+                    || "Not Fixed";
+
+
+                document.getElementById(
+                    "department"
+                ).value =
+                    employee.department
+                    || "";
+
+
+                message.textContent =
+                    "Employee details loaded.";
+
+                message.classList.add(
+                    "success"
+                );
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                document.getElementById(
+                    "departmentDetails"
+                ).style.display = "none";
+
+                message.textContent =
+                    "Employee ID not found.";
+
+                message.classList.add(
+                    "error"
+                );
+            });
+        }
+        function fixDepartment() {
+
+            const employeeId =
+                document.getElementById(
+                    "departmentEmployeeId"
+                ).value.trim();
+
+            const department =
+                document.getElementById(
+                    "department"
+                ).value;
+
+            const message =
+                document.getElementById(
+                    "departmentMessage"
+                );
+
+            message.textContent = "";
+            message.className = "message";
+
+
+            if (!employeeId) {
+
+                message.textContent =
+                    "Please enter Employee ID.";
+
+                message.classList.add(
+                    "error"
+                );
+
+                return;
+            }
+
+
+            if (!department) {
+
+                message.textContent =
+                    "Please select a department.";
+
+                message.classList.add(
+                    "error"
+                );
+
+                return;
+            }
+
+
+            if (!confirm(
+                "Are you sure you want to fix this department for the employee?"
+            )) {
+
+                return;
+            }
+
+
+            fetch(
+                "http://localhost:8080/employees/fix-department/"
+                + encodeURIComponent(employeeId)
+                + "?department="
+                + encodeURIComponent(department),
+                {
+                    method: "PUT"
+                }
+            )
+            .then(response => {
+
+                return response.text().then(text => {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            text ||
+                            "Failed to fix department"
+                        );
+                    }
+
+                    return text;
+                });
+            })
+            .then(() => {
+
+                message.textContent =
+                    "Employee department fixed successfully.";
+
+                message.classList.add(
+                    "success"
+                );
+
+
+                document.getElementById(
+                    "currentDepartment"
+                ).value = department;
+
+
+                document.getElementById(
+                    "department"
+                ).value = department;
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                message.textContent =
+                    error.message ||
+                    "Failed to fix department.";
+
+                message.classList.add(
+                    "error"
+                );
+            });
+        }
+        function confirmLogout() {
+
+            document.getElementById(
+                "logoutPopup"
+            ).style.display = "flex";
+        }
+
+
+        function logoutYes() {
+
+            localStorage.clear();
+            sessionStorage.clear();
+
+            window.location.href =
+                "login.html";
+        }
+
+
+        function logoutNo() {
+
+            document.getElementById(
+                "logoutPopup"
+            ).style.display = "none";
+        }
+        window.onload = function () {
+
+            loadUpdateRequests();
+
+        };
+
+    </script>
+
+</body>
+
+</html>
