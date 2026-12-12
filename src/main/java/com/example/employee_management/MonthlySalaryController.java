@@ -48,7 +48,12 @@ public class MonthlySalaryController {
                         .badRequest()
                         .body("Employee not found");
             }
+            if (!"APPROVED".equalsIgnoreCase(employee.getStatus())) {
 
+    return ResponseEntity
+            .badRequest()
+            .body("Salary cannot be approved for this employee");
+}
 
             if (month == null || month.trim().isEmpty()) {
 
