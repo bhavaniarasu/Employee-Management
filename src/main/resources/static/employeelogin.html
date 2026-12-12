@@ -400,6 +400,10 @@
             <p id="statusMessage"></p>
 
             <div id="removedDetails" class="removed-details">
+                <p>
+    <strong>Employee ID:</strong>
+    <span id="removedEmployeeId">Not available</span>
+</p>
                 <p><strong>Removal Reason:</strong>
                     <span id="removalReason">Not provided</span>
                 </p>
@@ -623,7 +627,8 @@ async function loadEmployee() {
             .toUpperCase();
 
         if (status === "REMOVED") {
-            showRemovedEmployee(employee, null);
+    await loadRemovedEmployee(employeeId);
+
         } else if (
             status === "APPROVED" ||
             status === "ACTIVE"
@@ -757,7 +762,10 @@ function showRemovedEmployee(employee, removedRecord) {
     details.style.display = "block";
 
     const record = removedRecord || employee || {};
-
+    document.getElementById("removedEmployeeId").textContent =
+    displayValue(
+        record.employeeId || employee.employeeId
+    );
     document.getElementById("removalReason").textContent =
         displayValue(
             record.removalReason ||
