@@ -581,6 +581,9 @@ function loadEmployees() {
 
             const employee =
                 item.employee || item;
+                if (employee.status !== "APPROVED") {
+                    return;
+                }
 
             const id =
                 employee.employeeId ||
@@ -1028,7 +1031,7 @@ function confirmLogout() {
         "login.html";
 
 }
-
+      
 </script>
 
 </body>
