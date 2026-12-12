@@ -33,7 +33,7 @@ public class SalaryController {
         if (result == null) {
             throw new RuntimeException("Employee not found");
         }
-
+        
         return result;
     }
 
@@ -55,7 +55,11 @@ public class SalaryController {
                     .badRequest()
                     .body("Employee not found");
         }
-
+        if (!"APPROVED".equalsIgnoreCase(employee.getStatus())) {
+    return ResponseEntity
+            .badRequest()
+            .body("Salary cannot be fixed for this employee");
+}
         // Daily Salary validation
         if (dailySalary <= 0) {
             return ResponseEntity
